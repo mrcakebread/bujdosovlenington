@@ -11,6 +11,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#f3f5ef,#0c1a14);--ink:light-dark(#13231b,#e8efe9);--mute:light-dark(#4f6157,#a3b5aa);--line:light-dark(#d5ddd3,#22382d);--panel:light-dark(#ffffff,#12241b);--stage:#0f2a1f;--acc:#f2a93b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;margin:0}
 button,input,select{font:inherit;font-size:16px}
@@ -235,9 +236,10 @@ footer{color:var(--mute);font-size:14px}
 @media(max-width:700px){
  #card{top:auto;height:56%;right:8px;left:8px;width:auto;bottom:8px}
  .ramp{display:none}.bar{left:8px;right:8px;top:8px;gap:6px}.find{flex-basis:100%;max-width:none}.tb{padding:0 12px;font-size:15px}
- .plate{left:14px;right:14px;width:auto;bottom:max(15vh,90px)}.plate p{font-size:15.5px}.plate h2{font-size:30px}.plate::before{inset:-14% -10% -10% -10%}
+ .axis{font-size:11px}.axis span:nth-child(even){visibility:hidden}
+ .plate{left:14px;right:14px;width:auto;bottom:max(17vh,120px)}.plate p{font-size:15.5px}.plate h2{font-size:30px}.plate::before{inset:-14% -10% -10% -10%}
  .htitle{top:12vh}.htitle h1{font-size:min(17vw,64px)}.kick{letter-spacing:.24em}.figs{gap:8px 22px}
- #globe{top:10px;right:10px;gap:6px}#globe canvas{width:124px;height:124px}.gplate{padding:6px 9px;gap:7px;max-width:150px}.gplate small{display:none}.gplate b{font-size:12px}.gplate svg{width:22px;height:15px}
+ #globe{top:10px;right:10px;gap:6px;align-items:flex-end;max-width:calc(100vw - 20px)}#globe canvas{width:124px;height:124px}.gplate{padding:6px 9px;gap:7px;max-width:min(150px,40vw)}.gplate small{display:none}.gplate b{font-size:12px}.gplate svg{width:22px;height:15px}
  .crowd{--u:min(11vh,100px)}
  #music{top:10px;left:10px;right:auto;bottom:auto;padding:6px 10px 6px 6px;font-size:12px}#music small{display:none}#music .mi{width:24px;height:24px}
  #narr{top:10px;left:auto;right:10px;bottom:auto;padding:6px 10px 6px 6px;font-size:12px}#narr small{display:none}#narr .mi{width:24px;height:24px;font-size:12px}
@@ -362,7 +364,7 @@ function popLift(root, p) {
 #casebook{display:none}
 body.cb > :not(#casebook):not(#tabs):not(#music):not(script):not(style):not(link){display:none!important}
 body.cb #casebook{display:block}
-@media (max-width:560px){body #tabs .th{display:none}body #tabs small{display:none}body #tabs button{justify-content:center;padding:12px 6px;text-align:center}body #tabs b{font-size:15px}body #tabs .new{right:2px}}
+@media (max-width:560px){body #tabs{gap:3px;padding:4px;max-width:calc(100vw - 24px);box-sizing:border-box}body #tabs .th{display:none}body #tabs small{display:none}body #tabs button{flex:1 1 0;min-width:0;justify-content:center;padding:12px 4px;text-align:center}body #tabs b{font-size:clamp(12px,3.9vw,15px);overflow:hidden;text-overflow:ellipsis}body #tabs .new{right:2px}}
 #casebook{--desk:#2e2217;--desk2:#3d2e20;--folder:#ead49a;--card:#fbf8ef;--ink:#1c1813;--soft:#5a4f3f;--on:#f3e7cc;--onsoft:#cbb894;--red:#c0281d;--blue:#1f3d94;--slate:#59616c;
  background:var(--desk);color:var(--on);font:16px/1.55 "Courier Prime",ui-monospace,Menlo,monospace;min-height:100vh;overflow-x:clip;padding-bottom:84px}
 #casebook *{box-sizing:border-box;min-width:0}
