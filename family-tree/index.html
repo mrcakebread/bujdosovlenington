@@ -579,7 +579,7 @@ const cases=[
  src:[['FamilySearch, Edna May Weld',FS+'LBJK-P49/edna-may-weld-1906-1999']]},
 {no:'#368 · #369 · #370',v:'open',t:'Three women, one marriage',who:'Vera Handyside, Mary Elizabeth Shafer and Helga Brown',
  chart:'The three women are listed as each other\'s spouses, and Vera and Mary Elizabeth as the parents of Wilbur Lennington.',
- found:['This is damage from merging two family files: a husband is missing and the women were joined to each other.','A Vera Handyside of Wyoming, New York, daughter of hardware merchant Wilbur G. Handyside, later married George Strathearn. Her father\'s first name matches Wilbur\'s. Her own dates are still unknown.'],
+ found:['This is damage from merging two family files: a husband is missing and the women were joined to each other.','A Vera Handyside of Wyoming, New York, daughter of hardware merchant Wilbur G. Handyside, later married into another family. Her father\'s first name matches Wilbur\'s. Her own dates are still unknown.'],
  src:[['McAndrew Funeral Homes obituary','https://www.mcandrewfuneralhomes.net/obituaries/print?o_id=4637870'],['Herald-Courier obituary','https://www.herald-courier.com/articles/laverne-g-sam-strathearn-former-firefighter/']]},
 {no:'#277 · #278',v:'open',t:'The woman who married herself',who:'Isabella McBain',
  chart:'Two Isabella McBains, dying in 1903 and 1905, married to each other and both parents of Isabella and Winnifred Ross, in "Beaverton County, Ontario."',
@@ -626,7 +626,7 @@ const ledger=[
 ];
 const wit=[
 ['#396','Barbara Elizabeth Linington','1921 – 1988 · Aurora to California','Daughter of Byron and Ruth (Biggam) Linington, she became one of the first women to write police procedurals and published dozens of novels. Two of her pen names come straight off this chart: Anne Blaisdell, after her grandmother Cora Blaisdell, and Egan O\'Neill, after her great-grandmother Elizabeth O\'Neil.'],
-['#143','Wilbur "Bud" Lennington','1919 – 2010 · Warsaw to Spencerport','Enlisted at Buffalo on 7 December 1937, four years to the day before Pearl Harbor. Called into federal service in October 1940 as a staff sergeant, Battery E, 106th Field Artillery. Married 48 years to Eleanor.'],
+['#143','Wilbur "Bud" Lennington','1919 – 2010 · Warsaw to Spencerport','Enlisted at Buffalo on 7 December 1937, four years to the day before Pearl Harbor. Called into federal service in October 1940 as a staff sergeant, Battery E, 106th Field Artillery. Married 48 years.'],
 ['#367','Anna Grace Lewis McKee','1903 – 2008 · Ogunquit to Bentley Creek','A teacher for more than 40 years in Cochecton, Erwin, Wellsburg and Elmira, New York, and Centerville, Pennsylvania. Her time in Cochecton lines up with the 1925 birth and death there of her baby son, Lewis Grant.'],
 ['#444','Theodore W. Weld','1881 – 1940 · Clearfield County to Connellsville','A blacksmith at coal mines near Blairsville and for the H. C. Frick Coke Company, later a salesman for Green Ridge Memorial Park. He lived in an apartment in the cemetery office, and died there on 26 February 1940 after two heart attacks within three hours.'],
 ['#84','John Van Every Linington','1829 – 1919 · five homes in two countries','Born at Black Rock, New York. The census finds him in Canada West in 1861, Aurora, Illinois, in 1870 and Americus, Kansas, in 1875. He died at 90 in Yale, Oklahoma.'],
@@ -2400,7 +2400,7 @@ document.getElementById('longest').addEventListener('click', e => { const g = e.
 <script>
 /* narration: plays the clip for the chapter in the middle of the screen, ducks the music under it */
 {
-const NAR = {};
+const NAR = {"hero":"hero.mp3","england":"england.mp3","switzerland":"switzerland.mp3","long-island":"long-island.mp3","ontario":"ontario.mp3","prairie":"prairie.mp3","texas-to-elmira":"texas-to-elmira.mp3","today":"today.mp3","r-open":"r-open.mp3","r-spell":"r-spell.mp3","r-origin":"r-origin.mp3","r-henry":"r-henry.mp3","r-mark":"r-mark.mp3","r-war":"r-war.mp3","r-north":"r-north.mp3","r-wander":"r-wander.mp3","r-queen":"r-queen.mp3","r-swiss":"r-swiss.mp3","r-pequea":"r-pequea.mp3"};
 const btn = document.getElementById('narr'), txt = document.getElementById('ntxt');
 if (Object.keys(NAR).length) {
   btn.hidden = false;
@@ -2415,7 +2415,7 @@ if (Object.keys(NAR).length) {
     for (const sc of list) { const r = sc.getBoundingClientRect(); if (r.top <= innerHeight * .55 && r.bottom >= innerHeight * .45) return NAR[sc.id] ? sc.id : null; }
     return null;
   };
-  const tick = () => { const id = now(); if (id && id !== cur) { cur = id; aud.src = 'narration/' + NAR[id]; aud.play().catch(() => {}); } };
+  const tick = () => { if (document.body.classList.contains('cb')) { if (cur) { aud.pause(); cur = null; } return; } const id = now(); if (id && id !== cur) { cur = id; aud.src = 'narration/' + NAR[id]; aud.play().catch(() => {}); } };
   const set = v => {
     on = v; btn.setAttribute('aria-pressed', v);
     txt.firstChild.textContent = v ? 'Narration on' : 'Narration';
