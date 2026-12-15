@@ -664,6 +664,9 @@ document.querySelector('#casebook .cbnav').addEventListener('click',e=>{const a=
 #tabs .th{width:44px;height:44px;border-radius:50%;flex:none;background:center/cover;box-shadow:0 0 0 2px #ffffff55;transition:box-shadow .35s}
 #tab-chart .th{background-image:url(art/out/england-plate.webp)}
 #tab-research .th{background-image:url(art/out/towns-plate.webp)}
+#tab-music .th{background-image:url(musicbox/art/machine.webp)}
+@media (max-width:560px){body #tabs:has(#tab-music) button{padding:7px 3px}body #tabs:has(#tab-music) button b{white-space:normal;overflow:visible;font-size:13px;line-height:1.1}}
+#tabs #tab-music:hover{background:#ffffff1f;transform:translateY(-1px)}#tabs #tab-music:hover .th{box-shadow:0 0 0 2px #ffd27a}
 #tabs b{display:block;font:900 18px/1.05 Fraunces,Georgia,serif;letter-spacing:0;white-space:nowrap}
 #tabs small{display:block;font:700 11px/1.2 Figtree,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ffffffa8;margin-top:3px;white-space:nowrap}
 #tabs button[aria-selected=true]{background:linear-gradient(135deg,#ffe29a,#f2a93b);color:#1b1405;box-shadow:0 4px 18px #f2a93b66}
@@ -891,7 +894,7 @@ body.rs #research{display:block}
 <nav id="tabs" class="nudge" role="tablist" aria-label="Choose a version">
  <button role="tab" type="button" id="tab-chart" aria-selected="true" aria-controls="hero"><span class="th" aria-hidden="true"></span><span><b>2012 chart</b><small>The family tree</small></span></button>
  <button role="tab" type="button" id="tab-research" aria-selected="false" aria-controls="research"><span class="th" aria-hidden="true"></span><span><b>New research</b><small>What the records say</small></span><span class="new" aria-hidden="true">New</span></button>
- <button role="tab" type="button" id="tab-casebook" aria-selected="false" aria-controls="casebook"><span class="th" aria-hidden="true"></span><span><b>Casebook</b><small>Every chart error</small></span></button>
+ <button role="tab" type="button" id="tab-casebook" aria-selected="false" aria-controls="casebook"><span class="th" aria-hidden="true"></span><span><b>Casebook</b><small>Every chart error</small></span></button><!--MB--><button type="button" id="tab-music" onclick="location.href='musicbox/'"><span class="th" aria-hidden="true"></span><span><b>Music Box</b><small>The family as a song</small></span></button><!--/MB-->
 </nav>
 <main id="research" role="tabpanel" aria-labelledby="tab-research"></main>
 <script>

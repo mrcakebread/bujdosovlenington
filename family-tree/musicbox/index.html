@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Linington Music Box</title>
+<meta name="claude:search" content="A family tree played as a music box. A punched paper roll, one hole per person from birth to death, feeds into an antique music box and plucks a note for each birth, while paper toy-theater scenes and a puppet clerk change with each century. Silent ghost holes mark people whose deaths were never recorded. Also a musical genealogy, data sonification or player-piano family history.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Figtree:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--velvet:#3a0c14;--velvet2:#250609;--brass:#d7b25a;--brass2:#8a6a24;--paper:#efe3c4;--ink:#f6ecd6;--soft:#d3bfa0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(120% 80% at 50% 0%,#5a1620 0%,var(--velvet) 45%,var(--velvet2) 100%);color:var(--ink);font:17px/1.5 "IM Fell English",Georgia,serif;overflow-x:clip;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 2px,transparent 2px 46px,rgba(255,255,255,.03) 46px 48px,transparent 48px 92px);opacity:.7}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(14px,2.5vw,28px) max(16px,3vw) 40px;position:relative}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 24px;margin-bottom:14px}
+h1{font:400 clamp(32px,5vw,52px)/1.05 "IM Fell English SC",Georgia,serif;margin:0;color:var(--ink);text-shadow:0 2px 0 #000}
+header p{margin:4px 0 0;color:var(--soft);max-width:60ch;font-size:16px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:700 15px Figtree,system-ui,sans-serif;color:#2a1a05;background:linear-gradient(#f0d488,var(--brass) 55%,var(--brass2));border:1px solid #3d2b0a;border-radius:999px;min-height:44px;padding:8px 18px;cursor:pointer;box-shadow:0 2px 0 #1a0f02,inset 0 1px 0 #fff8}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button.ghost{background:transparent;color:var(--ink);border-color:#d7b25a88;box-shadow:none}
+#wind{display:flex;align-items:center;gap:10px;padding-left:8px}
+#wind img{height:30px;transform:rotate(-30deg);transition:transform .6s}
+body.playing #wind img{animation:spin 1.6s linear infinite}
+@keyframes spin{to{transform:rotate(330deg)}}
+
+.theater{position:relative;border-radius:10px;padding:clamp(10px,1.6vw,20px);background:linear-gradient(145deg,#f2d27f,#a57b2c 30%,#ffe7a3 50%,#8a6420 75%,#e5c26a);box-shadow:0 30px 60px #000a,inset 0 0 0 2px #5a3d0b}
+.stage{position:relative;aspect-ratio:923/438;overflow:hidden;border-radius:4px;background:#000;box-shadow:inset 0 0 40px #000}
+.stage img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
+.stage img.bg.on{opacity:1}
+.stage .glow{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 110%,#ffb34733,transparent 60%),linear-gradient(#0000 70%,#0006);pointer-events:none}
+.clerk{position:absolute;left:3%;bottom:-2%;height:86%;filter:drop-shadow(6px 10px 8px #000a);transition:transform .9s cubic-bezier(.3,1.4,.5,1),opacity .5s}
+.clerk.out{transform:translateY(105%);opacity:0}
+.props{position:absolute;right:2%;bottom:1%;display:flex;gap:2%;align-items:end;height:44%;justify-content:flex-end;width:60%}
+.props img{height:100%;width:auto;max-width:48%;object-fit:contain;filter:drop-shadow(4px 8px 6px #000a);animation:rise .9s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes rise{from{transform:translateY(120%)}}
+.yr{position:absolute;top:3%;right:2.5%;font:400 clamp(30px,5vw,58px)/1 "IM Fell English SC",serif;color:#fff;text-shadow:0 2px 6px #000,0 0 22px #000}
+.plate{position:absolute;top:3%;left:3%;max-width:56%;background:#1c0d07cc;border:1px solid #d7b25a88;border-radius:4px;padding:6px 12px;font:700 13px/1.3 Figtree,sans-serif;color:#f3dfae}
+.plate b{display:block;font:400 clamp(18px,2.2vw,24px)/1.1 "IM Fell English",serif;color:#fff}
+
+.verse{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px 28px;margin:18px 2px 10px}
+.verse .lines{font-style:italic;font-size:clamp(17px,1.9vw,21px);line-height:1.45;color:var(--ink);min-height:6em;white-space:pre-line}
+.verse .side{font-size:15px;color:var(--soft)}
+.chorus{font:400 clamp(18px,2vw,22px)/1.3 "IM Fell English SC",serif;color:var(--brass);margin-bottom:8px}
+.now{font:500 14px Figtree,sans-serif;color:var(--soft);min-height:2.6em}
+.now b{color:var(--ink)}
+
+.rollbox{position:relative;margin-top:14px;height:clamp(170px,22vw,240px)}
+canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.machine{position:absolute;right:-1%;bottom:-8%;height:128%;pointer-events:none;filter:drop-shadow(-10px 14px 14px #000c)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px;font:500 13px Figtree,sans-serif;color:var(--soft)}
+.legend i{display:inline-block;width:26px;height:9px;border-radius:5px;vertical-align:1px;margin-right:6px}
+.eras{display:flex;gap:6px;overflow-x:auto;padding:12px 0 4px}
+.eras button{flex:none;min-height:40px;padding:6px 14px;font-size:14px}
+.eras button[aria-current=true]{outline:2px solid #fff}
+footer{margin-top:22px;font:400 14px/1.5 Figtree,sans-serif;color:#cdb79a;max-width:80ch}
+@media(max-width:720px){.verse{grid-template-columns:minmax(0,1fr)}.stage{aspect-ratio:16/10}.plate{max-width:62%;padding:4px 8px;font-size:11px}.plate b{font-size:16px}.yr{font-size:30px}.clerk{height:74%}.props{height:34%}.rollbox{height:230px}.machine{height:58%;bottom:-2%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div>
+  <a href="../" style="display:inline-block;margin-bottom:8px;padding:10px 0;font:700 14px Figtree,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#f3dfae;text-shadow:0 2px 6px #000">&larr; The Lenington family tree</a><h1>The Linington Music Box</h1>
+  <p>Every person on the family chart is a hole punched in this roll, from the year they were born to the year they died. Wind the box and the family plays itself: one note for every birth.</p>
+ </div>
+ <div class="ctl">
+  <button id="wind" type="button"><img src="art/key.webp" alt=""><span>Wind and play</span></button>
+  <button id="mute" type="button" class="ghost" aria-pressed="false">Sound on</button>
+  <button id="song" type="button" class="ghost" aria-pressed="true">Song on</button>
+  <button id="speed" type="button" class="ghost" hidden>Speed 1×</button>
+ </div>
+</header>
+
+<div class="theater">
+ <div class="stage" id="stage">
+  <div class="glow"></div>
+  <div class="plate" id="plate"><b>Before Poole</b>1284 to 1540</div>
+  <div class="yr" id="yr">1284</div>
+  <img class="clerk" id="clerk" src="art/clerk-1.webp" alt="The clerk, a paper marionette, in the costume of the era">
+  <div class="props" id="props"></div>
+ </div>
+</div>
+
+<div class="verse">
+ <div>
+  <div class="chorus" id="chorus">The clerk writes: Lenington</div>
+  <div class="lines" id="lines"></div>
+ </div>
+ <div class="side">
+  <div id="side"></div>
+  <div class="now" id="now" aria-live="polite"></div>
+ </div>
+</div>
+
+<div class="eras" id="eras" aria-label="Jump to an era"></div>
+
+<div class="rollbox">
+ <canvas id="roll" aria-label="The punched paper roll: one slot per person, birth to death, feeding into the music box"></canvas>
+ <img class="machine" src="art/machine.webp" alt="">
+</div>
+<div class="legend">
+ <span><i style="background:#3a2412"></i>A life on the roll</span>
+ <span><i style="background:#ffcf6a;box-shadow:0 0 8px #ffb347"></i>Alive in the year now playing</span>
+ <span><i style="border:1.5px dashed #8a7356"></i>Ghost hole: no death on record, makes no sound</span>
+ <span>Top rows: each spelling of the family name has its own note. Bottom rows: families who married in.</span>
+</div>
+
+<footer>Built from the 2012 family chart. Living people are left off: nobody born after 1934 appears, and no one born in 1925 or later without a recorded death. The verses are written from the December 2026 research; the Poole wedding of 1541 rests on one unchecked source, and the Le Carter names before it are family tradition with no record found. Art made with Gemini; the song made with ElevenLabs. The sung verses are a shorter version of the ones shown on screen.</footer>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const START = 1284, END = 2012;
+const ERAS = [
+ { y: 1284, to: 1540, t: 'Before Poole', s: 1, c: 1, p: [], side: 'The oldest names on the chart, the Le Carters of Yorkshire, are family tradition. No record of them has been found.',
+   v: 'The roll starts thin.\nA few names from Yorkshire, written down by someone, somewhere,\nlong before any clerk we can find.' },
+ { y: 1541, to: 1656, t: 'Poole, Dorset', s: 1, c: 1, p: ['roll'], side: 'One source says Henry Lynington married Alys Folyet at Poole in January 1541. Nobody has checked the original yet.',
+   v: 'At Poole by the harbor in the winter of forty-one,\nHenry wed Alys and the parish pen begun.\nOne book wrote him Lynington, if that one book is true,\na name grown from a farmstead, like the old names grew.' },
+ { y: 1657, to: 1692, t: 'Hempstead, Long Island', s: 2, c: 2, p: ['mill', 'cow'], side: 'Henry Linnington is in the town books from 1657: four cattle, seven acres, a banishment, a mill, and a will that split it five ways.',
+   v: 'Four head of cattle and seven acres by the sea,\nbanished in fifty-eight, let back "upon promise," free.\nHe went halves on a millstone, paid in beaver and in cows,\nand the clerk spelled him eight ways, and he\'s spelling him now.' },
+ { y: 1693, to: 1775, t: 'The town clerk\'s ledger', s: 3, c: 3, p: ['quill'], side: 'Henry\'s son John signed his deeds with an X. In 1724 Thomas Linnington entered his cattle\'s ear mark: a swallow fork and a fleur-de-lis.',
+   v: 'John never learned his letters, so he signed the deed with an X.\nThomas notched his cattle: a swallow fork, a lily on the next.\nThe town book kept the marks long after the hands let go,\nand they still called it Linington\'s mill when the stream ran low.' },
+ { y: 1776, to: 1828, t: 'North to Upper Canada', s: 4, c: 4, p: ['drum', 'cannon'], side: 'The Van Everys joined Butler\'s Rangers in 1781. In 1792 Governor Simcoe offered Americans 200 acres for an oath of loyalty.',
+   v: 'In seventeen eighty-one the Van Everys rode north to the fort.\nIn ninety-two the Governor said: swear, and the land is yours.\nTwo hundred acres for a promise, thirty-eight families in the snow,\nand a Linington laid down at St. George, long ago.' },
+ { y: 1829, to: 1889, t: 'Aurora and the prairie', s: 5, c: 5, p: ['wagon'], side: 'John Van Every Lennington: born at Black Rock in 1829, counted in Canada West, Aurora and Kansas, died at 90 in Yale, Oklahoma.',
+   v: 'Born at Black Rock by the ferry where the British burned the town,\nCanada West in sixty-one, Aurora, then on down\nto Americus in Kansas, where the wind don\'t ever rest.\nHe died at ninety in an oil town, Yale, Oklahoma, out west.' },
+ { y: 1890, to: 1936, t: 'Coal country, Pennsylvania', s: 6, c: 6, p: ['anvil'], side: 'Theodore W. Weld was a blacksmith for the H. C. Frick Coke Company, then sold cemetery plots and lived in the cemetery office, where he died in 1940.',
+   v: 'Theodore swung a hammer for the Frick Coke Company mine,\nthen he sold plots on a hillside and kept the office light.\nIn the cemetery office, February, forty, bitter cold,\ntwo heart attacks in three hours, fifty-eight years old.' },
+ { y: 1937, to: 1949, t: 'Battery E', s: 7, c: 7, p: [], side: 'Wilbur "Bud" Lennington enlisted at Buffalo on 7 December 1937 and was federalized in 1940 as a staff sergeant, Battery E, 106th Field Artillery.',
+   v: 'Bud signed up in Buffalo, December seven, thirty-seven,\nfour years to the day before the bombs fell out of heaven.\nStaff sergeant, Battery E, the 106th\'s guns,\nthen home to Spencerport, forty-eight years wed, two as one.' },
+ { y: 1950, to: 2012, t: 'California, after dark', s: 8, c: 8, p: ['typewriter'], side: 'Barbara Elizabeth Linington of Aurora wrote about 80 crime novels. Two pen names came off this chart: Anne Blaisdell and Egan O\'Neill.',
+   v: 'Barbara Elizabeth from Aurora typed the California night.\nDell Shannon, Lesley Egan: she wrote the cops just right.\nShe signed one Anne Blaisdell, for her grandmother\'s name,\nand Egan O\'Neill for the girl from Cork who came.' }
+];
+const eraAt = y => ERAS.findLastIndex(e => y >= e.y);
+
+// stages: one image per scene, crossfaded
+const stage = $('stage');
+const imgs = [...new Set(ERAS.map(e => e.s))].map(s => { const i = new Image(); i.src = `art/stage-${s}.webp`; i.alt = ''; i.className = 'bg'; i.dataset.s = s; stage.prepend(i); return i; });
+$('eras').innerHTML = ERAS.map((e, i) => `<button type="button" data-i="${i}">${e.y}${i ? '' : ''} · ${e.t}</button>`).join('');
+
+let R = null, now = START, playing = false, era = -1, speed = 1, muted = false, last = 0;
+const cv = $('roll'), cx = cv.getContext('2d');
+
+// sound: a plucked steel comb, with a little room
+let ac = null, out = null;
+function audio() {
+  if (ac) return;
+  ac = new (window.AudioContext || window.webkitAudioContext)();
+  out = ac.createGain(); out.gain.value = .5;
+  const rev = ac.createConvolver(), len = ac.sampleRate * 2.2, buf = ac.createBuffer(2, len, ac.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = buf.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 3; }
+  rev.buffer = buf; const wet = ac.createGain(); wet.gain.value = .35;
+  out.connect(ac.destination); out.connect(rev); rev.connect(wet); wet.connect(ac.destination);
+}
+// family spellings ring high on a pentatonic comb; married-in families sit an octave lower
+const PENT = [0, 2, 4, 7, 9];
+const freq = (lane, nFam) => { const hi = lane < nFam; const k = hi ? lane : lane - nFam; const base = hi ? 523.25 : 196; return base * 2 ** ((PENT[k % 5] + 12 * Math.floor(k / 5)) / 12); };
+let voices = 0;
+function pluck(f, when = 0) {
+  if (!ac || muted || voices > 10) return;
+  voices++;
+  const t = ac.currentTime + when, g = ac.createGain();
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.32, t + .004); g.gain.exponentialRampToValueAtTime(.0008, t + 1.8);
+  for (const [m, a] of [[1, 1], [2.76, .22], [5.4, .08]]) {
+    const o = ac.createOscillator(), og = ac.createGain(); o.type = 'sine'; o.frequency.value = f * m; og.gain.value = a;
+    o.connect(og); og.connect(g); o.start(t); o.stop(t + 1.9);
+  }
+  g.connect(out); setTimeout(() => voices--, 1900);
+}
+
+function setEra(i) {
+  if (i === era) return;
+  era = i; const e = ERAS[i];
+  imgs.forEach(im => im.classList.toggle('on', +im.dataset.s === e.s));
+  $('plate').innerHTML = `<b>${e.t}</b>${e.y} to ${e.to}`;
+  const ck = $('clerk');
+  if (!ck.src.endsWith(`clerk-${e.c}.webp`)) { ck.classList.add('out'); setTimeout(() => { ck.src = `art/clerk-${e.c}.webp`; ck.onload = () => ck.classList.remove('out'); }, 450); }
+  $('props').innerHTML = e.p.map((p, k) => `<img src="art/${p}.webp" alt="" style="animation-delay:${.5 + k * .25}s">`).join('');
+  $('lines').textContent = e.v; $('side').textContent = e.side;
+  [...$('eras').children].forEach((b, k) => b.setAttribute('aria-current', k === i));
+  if (R) {
+    const sp = [...new Set(R.people.filter(p => p.f && p.b >= e.y && p.b <= e.to).map(p => R.spellings[p.l]))];
+    $('chorus').textContent = 'The clerk writes: ' + (sp.length ? sp.join(' · ') : (i ? 'no new spellings this time' : 'not yet'));
+  }
+}
+
+function size() { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = r.width * d; cv.height = r.height * d; cx.setTransform(d, 0, 0, d, 0, 0); draw(); }
+const ro = new ResizeObserver(size); ro.observe(cv);
+
+function draw() {
+  if (!R) return;
+  // the comb sits just inside the music box's left edge, wherever the layout puts the box
+  const W = cv.clientWidth, H = cv.clientHeight, mb = document.querySelector('.machine').getBoundingClientRect(), cr = cv.getBoundingClientRect();
+  const comb = Math.min(W * .72, Math.max(W * .45, mb.left - cr.left + mb.width * .12)), ppy = Math.max(2.5, comb / 150);
+  const top = 18, bot = H - 26, lh = (bot - top) / R.lanes;
+  // paper
+  const g = cx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#d9c79c'); g.addColorStop(.08, '#f3e8cc'); g.addColorStop(.92, '#efe1bd'); g.addColorStop(1, '#cdb889');
+  cx.fillStyle = g; cx.fillRect(0, 6, comb + 40, H - 12);
+  cx.fillStyle = '#0003'; cx.fillRect(0, 6, comb + 40, 2);
+  // decade lines and years
+  cx.font = '600 11px Figtree, sans-serif'; cx.textAlign = 'center';
+  for (let y = Math.ceil((now - comb / ppy) / 10) * 10; y <= now + 4; y += 10) {
+    const x = comb - (y - now) * ppy; if (x < 0 || x > comb + 30) continue;
+    cx.fillStyle = y % 50 ? '#00000012' : '#00000026'; cx.fillRect(x, 8, 1, H - 16);
+    if (y % 50 === 0) { cx.fillStyle = '#6b5434'; cx.fillText(y, x, H - 10); }
+  }
+  // the family-name rows get a faint band
+  cx.fillStyle = '#b8873a14'; cx.fillRect(0, top, comb + 40, lh * R.spellings.length);
+  // holes
+  for (const p of R.people) {
+    const d = p.d ?? (p.g ? Math.min(p.b + 70, END) : p.b);
+    const xb = comb - (p.b - now) * ppy, xd = comb - (d - now) * ppy;
+    if (xb < -10 || xd > comb + 40) continue;
+    const y = top + p.l * lh + lh * .18, h = Math.max(3, lh * .64), x0 = Math.max(xd, -10), x1 = Math.min(xb, comb + 40);
+    if (x1 <= x0) continue;
+    const alive = p.b <= now && d >= now;
+    cx.beginPath(); cx.roundRect(x0, y, Math.max(h, x1 - x0), h, h / 2);
+    if (p.g) { cx.setLineDash([4, 3]); cx.strokeStyle = alive ? '#7a5f3a' : '#8a735699'; cx.lineWidth = 1.4; cx.stroke(); cx.setLineDash([]); }
+    else if (alive) { cx.fillStyle = '#ffcf6a'; cx.shadowColor = '#ffb347'; cx.shadowBlur = 10; cx.fill(); cx.shadowBlur = 0; }
+    else { cx.fillStyle = p.b > now ? '#3a2412' : '#3a241299'; cx.fill(); }
+  }
+  // comb: the steel teeth the holes pluck
+  cx.fillStyle = '#20160c'; cx.fillRect(comb + 40, 0, W - comb, H);
+  const cg = cx.createLinearGradient(comb - 3, 0, comb + 5, 0); cg.addColorStop(0, '#8c8f94'); cg.addColorStop(.5, '#f2f4f7'); cg.addColorStop(1, '#6a6d72');
+  cx.fillStyle = cg; cx.fillRect(comb - 3, 2, 8, H - 4);
+  for (let l = 0; l < R.lanes; l++) { cx.fillStyle = '#d7dbe0'; cx.fillRect(comb + 5, top + l * lh + lh * .45, 26, 1.5); }
+}
+
+// The sung ballad. When it is on, the song is the clock: each verse starts as its era reaches the stage.
+// SYNC pairs [seconds into the song, year on the roll]; years in between are spread evenly.
+// loaded whole into memory so era jumps can seek on any host, even one that can't serve partial files
+const SONG = new Audio(); SONG.preload = 'auto';
+fetch('song.mp3').then(r => r.ok ? r.blob() : Promise.reject()).then(b => { const at = SONG.currentTime, go = !SONG.paused; SONG.src = URL.createObjectURL(b); SONG.addEventListener('loadedmetadata', () => { SONG.currentTime = at || timeAt(now); if (go || (playing && useSong)) SONG.play().catch(() => {}); }, { once: true }); }).catch(() => { useSong = false; $('song').hidden = true; $('speed').hidden = false; });
+// read off the song's spectrogram: music-box intro, then each verse's change of instruments
+const SYNC = [[0, 1284], [12, 1541], [28.5, 1657], [44.5, 1693], [63.5, 1776], [76.5, 1829], [93, 1890], [109, 1937], [121, 1950], [155, 1995], [170.5, 2012], [180, 2012]];
+let useSong = true;
+const yearAt = s => { for (let i = 1; i < SYNC.length; i++) if (s <= SYNC[i][0]) { const [s0, y0] = SYNC[i - 1], [s1, y1] = SYNC[i]; return y0 + (y1 - y0) * (s - s0) / (s1 - s0); } return END; };
+const timeAt = y => { for (let i = 1; i < SYNC.length; i++) if (y <= SYNC[i][1]) { const [s0, y0] = SYNC[i - 1], [s1, y1] = SYNC[i]; return s0 + (s1 - s0) * (y - y0) / (y1 - y0); } return SYNC.at(-1)[0]; };
+SONG.addEventListener('ended', () => { if (useSong) now = END; });
+
+let fresh = [];
+function step(t) {
+  const dt = Math.min(.1, (t - last) / 1000); last = t;
+  if (playing) {
+    const prev = now, rate = (now < 1540 ? 14 : now < 1650 ? 6 : 4.2) * speed;
+    now = useSong && !SONG.paused ? Math.max(now, Math.min(END, yearAt(SONG.currentTime))) : Math.min(END, now + dt * rate);
+    for (const p of R.people) if (p.b > prev && p.b <= now && !p.g) { pluck(freq(p.l, R.spellings.length)); fresh.unshift(p); }
+    if (fresh.length) {
+      fresh = fresh.slice(0, 3);
+      $('now').innerHTML = 'Just plucked: ' + fresh.map(p => `<b>${p.n.replace(/[&<>]/g, '')}</b> ${p.b}${p.d ? '–' + p.d : ''}`).join(' · ');
+      fresh = [];
+    }
+    if (now >= END) { playing = false; document.body.classList.remove('playing'); $('wind').lastChild.textContent = 'Play again'; outro(); }
+  }
+  $('yr').textContent = Math.floor(now);
+  setEra(eraAt(now));
+  draw();
+  requestAnimationFrame(step);
+}
+function outro() {
+  const gh = R.people.filter(p => p.g);
+  $('now').innerHTML = `The roll has run out. <b>${gh.length}</b> holes never made a sound: people born before 1925 whose deaths no record we have caught.`;
+}
+
+function songSync() {
+  if (!useSong) return SONG.pause();
+  SONG.currentTime = timeAt(now); SONG.muted = muted;
+  if (playing) SONG.play().catch(() => {}); else SONG.pause();
+  out && (out.gain.value = .22); // plucks sit quietly under the singer
+}
+$('wind').addEventListener('click', () => {
+  audio(); ac.resume?.();
+  if (now >= END) now = START;
+  playing = !playing; document.body.classList.toggle('playing', playing);
+  $('wind').lastChild.textContent = playing ? 'Pause' : 'Wind and play';
+  songSync();
+});
+$('mute').addEventListener('click', e => { muted = !muted; SONG.muted = muted; e.currentTarget.setAttribute('aria-pressed', muted); e.currentTarget.textContent = muted ? 'Sound off' : 'Sound on'; });
+$('speed').addEventListener('click', e => { speed = speed === 1 ? 2 : speed === 2 ? .5 : 1; e.currentTarget.textContent = `Speed ${speed === .5 ? '½' : speed}×`; });
+$('song').addEventListener('click', e => {
+  useSong = !useSong; e.currentTarget.setAttribute('aria-pressed', useSong);
+  e.currentTarget.textContent = useSong ? 'Song on' : 'Music box only';
+  $('speed').hidden = useSong; if (!useSong && out) out.gain.value = .5;
+  songSync();
+});
+$('eras').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; now = ERAS[+b.dataset.i].y; setEra(+b.dataset.i); songSync(); });
+
+fetch('roll.json').then(r => r.json()).then(d => { R = d; era = -1; setEra(0); size(); requestAnimationFrame(t => { last = t; step(t); }); })
+  .catch(() => { $('now').textContent = 'The roll could not be loaded.'; });
+}
+</script>
+</body>
+</html>
