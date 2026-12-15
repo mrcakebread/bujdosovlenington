@@ -15,109 +15,81 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
 <style>
-:root{--ink:#1b1f2a;--paper:#fff8ec;--sun:#ffc93c;--blue:#2449c8;--plum:#240d1d}
-*{box-sizing:border-box;min-width:0}
-html{color-scheme:light;scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Figtree,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}img{display:block;max-width:100%}
-h1,h2,h3,p{margin:0}h1,h2{line-height:1.05;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.band{padding:clamp(34px,5vw,68px) max(5vw,18px)}.in{max-width:1180px;margin:auto}
-.btn{display:inline-block;background:var(--sun);color:var(--ink);font-weight:800;font-size:18px;text-decoration:none;padding:14px 26px;min-height:52px}
-.btn:hover{background:#ffda75}
+:root{--ink:#1b1f2a;--sun:#ffc93c;--plum:#1a0915}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%}html{color-scheme:dark}
+body{background:var(--plum);color:#fff;font:16px/1.35 Figtree,"Segoe UI",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:-3px;z-index:3}
 
-.hero{position:relative;isolation:isolate;background:var(--plum);color:#fff;min-height:min(86svh,760px);display:flex;flex-direction:column;justify-content:space-between;gap:34vh;padding-block:22px 40px;overflow:hidden}
+/* One screen: the lead offer on the left and every link on the right. Phones stack them. */
+.page{height:100vh;height:100dvh;min-height:500px;display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:4px}
+.hero{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(14px,2.4vw,34px);text-shadow:0 2px 10px #000c}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0009,#0000 22%,#0000 38%,#12040fe8 78%)}
-.hero.wheel>img{left:24%;width:84%;-webkit-mask:linear-gradient(90deg,#0000,#000 30%);mask:linear-gradient(90deg,#0000,#000 30%)}
-.hero.wheel h1{max-width:13ch}.hero.wheel p{max-width:36ch}
-.hero .in{width:100%;text-shadow:0 2px 12px #000c}
-.top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.top b{font-size:20px}.top a{font-weight:600;padding:8px 0}
-.hero h1{font-size:clamp(34px,6vw,62px);max-width:17ch}.hero p{font-size:clamp(17px,2vw,21px);max-width:46ch;margin:12px 0 22px}
-.hero .btn{text-shadow:none}.hero small{display:block;margin-top:14px;font-size:15px}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#000a,#0000 20%,#0000 36%,#1a0915f2 70%)}
+.hero.wheel>img{height:62%}.hero.wheel::after{background:linear-gradient(#000a,#0000 22%,#0000 38%,#1a0915 61%)}
+.top{display:flex;justify-content:space-between;align-items:center}.top b{font-size:18px}.top a{font-weight:600;font-size:15px;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+h1{font-size:clamp(26px,min(3.5vw,6.4vh),52px);line-height:1.05;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+.hero p{font-size:clamp(15px,1.35vw,19px);margin:10px 0 18px;max-width:42ch}
+.cta{display:grid;gap:8px}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:6px 14px;font-weight:800;font-size:17px;background:var(--sun);color:var(--ink);text-shadow:none}
+.btn:hover{background:#ffdc7d}.btn.b{background:#fff}.btn.b:hover{background:#ffe9b0}
 
-.news{background:var(--sun)}.news .in{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
-.news h2{font-size:clamp(27px,4vw,42px)}.news p{max-width:52ch;margin-top:8px}.news .btn{background:var(--ink);color:#fff}.news .btn:hover{background:#363d52}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:4px}
+.t{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(6px,1vw,14px);background:var(--c,#333);text-shadow:0 1px 3px #000,0 2px 10px #000c}
+.t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .4s}
+.t:hover img{transform:scale(1.05)}
+.t::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 25%,#000c)}
+.t b{font-size:clamp(15px,1.5vw,21px);line-height:1.1;font-weight:800}
+.t span{font-size:clamp(13px,1.05vw,15px);line-height:1.25;margin-top:3px}
+.l{color:var(--ink);text-shadow:none}.l::after{background:linear-gradient(#0000 35%,var(--c) 72%)}.l img{mix-blend-mode:multiply}
+@media(min-width:761px) and (max-height:640px),(min-width:761px) and (max-width:1000px){.t span{display:none}}
 
-h2.s{font-size:clamp(28px,4vw,44px);margin-bottom:20px}
-.tiles{display:grid;gap:12px;grid-template-columns:repeat(6,minmax(0,1fr))}
-.tile{position:relative;isolation:isolate;overflow:hidden;grid-column:span 2;aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;color:#fff;text-decoration:none;text-shadow:0 2px 10px #000d;background:var(--plum)}
-.tile.w{grid-column:span 3;aspect-ratio:16/9}
-.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s}
-.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 35%,#000c)}
-.tile:hover img{transform:scale(1.04)}
-.tile h3{font-size:24px;line-height:1.1;font-weight:800}.tile p{font-size:16px;line-height:1.35;margin-top:4px}
-.tile.l{color:var(--ink);text-shadow:none;background:#7fd8bf}.tile.l img{mix-blend-mode:multiply}.tile.l::after{background:linear-gradient(#0000 40%,#7fd8bf 75%)}
-.list{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
-.list a{display:block;padding:14px 0;border-top:2px solid var(--ink);text-decoration:none;height:100%}
-.list b{display:block;font-size:19px}.list a:hover b{text-decoration:underline}
-
-.game{position:relative;isolation:isolate;min-height:660px;padding-bottom:40px;display:flex;align-items:flex-end;overflow:hidden;color:#fff;background:#5b3fb0}
-.game img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;z-index:-2}
-.game::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 42%,#241457 82%)}
-.game .in{width:100%;margin-bottom:0;text-shadow:0 2px 10px #000b}.game h2{font-size:clamp(27px,4vw,42px)}.game p{margin:8px 0 18px;max-width:50ch}.game .btn{text-shadow:none}
-footer{background:var(--ink);color:#fff}footer .in{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center}footer a{padding:10px 0}
-@media(max-width:700px){
- .tiles{gap:8px}.tile,.tile.w{grid-column:span 6;aspect-ratio:2/1;padding:14px 18px}.list{grid-template-columns:1fr}
- .hero{min-height:88svh}.btn{display:block;text-align:center}.game{min-height:540px;background:#241457}.game img{height:320px;object-position:8% 0}.game::after{background:linear-gradient(#0000 180px,#241457 320px)}
- .hero.wheel>img{left:0;width:100%;height:56%;-webkit-mask:linear-gradient(#000 70%,#0000);mask:linear-gradient(#000 70%,#0000)}.hero.wheel::after{background:linear-gradient(#0009,#0000 20%)}
+@media(max-width:760px) and (orientation:portrait){
+ .page{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,40fr) minmax(0,60fr);gap:3px}
+ .hero{padding:8px 14px 10px}.hero.wheel>img{height:50%}.hero.wheel::after{background:linear-gradient(#0008,#0000 18%,#0000 36%,#1a0915 49%)}.top b{font-size:16px}
+ h1{font-size:clamp(20px,min(6.6vw,3.5vh),34px)}.hero p{font-size:15px;line-height:1.3;margin:5px 0 8px;max-width:none}
+ .cta{grid-template-columns:1fr 1fr;gap:6px}.btn{font-size:15px;min-height:44px;padding:4px 8px;line-height:1.1}
+ .tiles{gap:3px}.t{padding:6px 7px}.t b{font-size:clamp(13px,3.6vw,18px)}.t span{display:none}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:760px) and (max-height:640px){.hero p{display:none}.cta{margin-top:8px}}
+@media(max-height:520px) and (orientation:landscape){
+ .page{min-height:300px}.hero{padding:8px 12px}.hero p{display:none}h1{font-size:20px}.cta{margin-top:8px;grid-template-columns:1fr 1fr}.btn{font-size:14px;min-height:44px;line-height:1.1;padding:4px 8px}
+ .t{padding:5px 7px}.t b{font-size:13px}.t span{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-
-<header class="hero wheel band" id="hero">
+<div class="page">
+<header class="hero wheel" id="hero">
   <img id="heroImg" src="img/wheel.webp" alt="">
-  <div class="in top"><b>Mark Lenington</b><a href="#watch">Films and channels</a></div>
-  <div class="in">
+  <div class="top"><b>Mark Lenington</b><a href="../about.html">About me</a></div>
+  <div>
     <h1 id="heroTitle">Learn wine, food, and drinks by spinning a wheel</h1>
-    <p id="heroText">Make a free LearnSomm account and get a starter pair of wheels, coffee or tea, with the full study experience.</p>
-    <a class="btn" id="heroBtn" href="https://learnsomm.com/">Start free at LearnSomm</a>
+    <p id="heroText">A free LearnSomm account comes with a starter pair of wheels, coffee or tea.</p>
+    <div class="cta"><a class="btn" id="heroBtn" href="https://learnsomm.com/">Start free at LearnSomm</a>
+    <a class="btn b" id="news" href="https://marklenington.substack.com/subscribe">Get my free newsletter</a></div>
   </div>
 </header>
-
-<section class="news band" id="newsletter"><div class="in">
-  <div><h2>Get new things first</h2>
-  <p>Learn by Making is my free newsletter: the tools, films, and games I build, and how I make them.</p></div>
-  <a class="btn" data-sub href="https://marklenington.substack.com/subscribe">Subscribe free</a>
-</div></section>
-
-<section class="band" id="learn"><div class="in">
-  <h2 class="s">Learn something</h2>
-  <div class="tiles">
-    <a class="tile" href="https://learnsomm.com/"><img src="img/wheel.webp" alt="" loading="lazy"><h3>LearnSomm</h3><p>Wine, spirits, coffee, tea, and food</p></a>
-    <a class="tile l" href="https://studyspinners.com/"><img src="img/making.webp" alt="" loading="lazy" style="object-position:0 20%"><h3>StudySpinners</h3><p>Study wheels for school and beyond</p></a>
-    <a class="tile" href="https://learncomida.com/"><img src="img/comida.webp" alt="" loading="lazy"><h3>LearnComida</h3><p>Cuisines and cooking from around the world</p></a>
-  </div>
-</div></section>
-
-<section class="band" id="watch" style="padding-top:0"><div class="in">
-  <h2 class="s">Watch something</h2>
-  <div class="tiles">
-    <a class="tile w" href="https://www.youtube.com/@Kodaimoso"><img src="img/kodaimoso.webp" alt="" loading="lazy"><h3>Kodaimoso</h3><p>Wordless films about how things are made and unmade</p></a>
-    <a class="tile w" href="https://www.youtube.com/@ExtraTallTales"><img src="img/talltales.webp" alt="" loading="lazy"><h3>Extra Tall Tales</h3><p>Alone on a luxury submarine, and other tall stories</p></a>
-    <a class="tile" href="https://www.youtube.com/@GoingInOnADHD"><img src="img/adhd.webp" alt="" loading="lazy"><h3>Going in on ADHD</h3><p>Real research. No slogans.</p></a>
-    <a class="tile" href="https://www.youtube.com/@FadsInHistory"><img src="img/fads.webp" alt="" loading="lazy"><h3>Fads in History</h3><p>The crazes everyone had to have</p></a>
-    <a class="tile" href="https://www.youtube.com/@LocalLegendsAndLandmarks"><img src="img/legends.webp" alt="" loading="lazy"><h3>Local Legends and Landmarks</h3><p>The stories behind the places we pass every day</p></a>
-  </div>
-  <ul class="list">
-    <li><a href="https://www.youtube.com/@marklenington"><b>Mark Lenington</b>My home channel: commentary, and tech from dial-up to AI</a></li>
-    <li><a href="https://www.youtube.com/@LearnSomm"><b>LearnSomm on YouTube</b>Tasting lessons and wheel walk-throughs</a></li>
-    <li><a href="https://www.youtube.com/@TheMarkShow"><b>The Mark Show</b>You are the target: real-world scams from the inside</a></li>
-    <li><a href="https://www.youtube.com/@exploitersandmanipulators7016"><b>Exploiters and Manipulators</b>True stories of con artists and the people they fooled</a></li>
-    <li><a href="https://www.youtube.com/@Suggestorium"><b>Suggestorium</b>One idea, built into a short film</a></li>
-    <li><a href="https://www.youtube.com/@bucklox"><b>bucklox</b>Poker: the Bucklox legend and my real games</a></li>
-  </ul>
-</div></section>
-
-<section class="game band" id="play"><img src="img/unirush.webp" alt="UniRush, a unicycle racing game in the sky" loading="lazy"><div class="in">
-  <h2>UniRush is coming to phones</h2>
-  <p>Unicycle racing in the sky. Subscribers hear first when it lands on the App Store and Google Play.</p>
-  <a class="btn" data-sub href="https://marklenington.substack.com/subscribe">Tell me when it's out</a>
-</div></section>
-
-<footer class="band"><div class="in"><span>© Mark Lenington, Chicago</span><a href="../about.html">About me</a><a href="https://marklenington.substack.com/">Newsletter</a></div></footer>
+<main class="tiles">
+  <a class="t" href="https://learnsomm.com/"><img src="img/wheel.webp" alt=""><b>LearnSomm</b><span>Wine, spirits, coffee, tea, and food</span></a>
+  <a class="t l" href="https://studyspinners.com/" style="--c:#7fd8bf"><img src="img/making.webp" alt="" style="object-position:0 15%"><b>StudySpinners</b><span>Study wheels for school and beyond</span></a>
+  <a class="t" href="https://learncomida.com/"><img src="img/comida.webp" alt=""><b>LearnComida</b><span>Cuisines and cooking from around the world</span></a>
+  <a class="t" href="https://www.youtube.com/@Kodaimoso"><img src="img/kodaimoso.webp" alt="" style="object-position:50% 35%"><b>Kodaimoso</b><span>Wordless films about how things are made</span></a>
+  <a class="t" href="https://www.youtube.com/@ExtraTallTales"><img src="img/talltales.webp" alt="" style="object-position:30% 20%"><b>Extra Tall Tales</b><span>Alone on a luxury submarine, and more</span></a>
+  <a class="t" href="https://www.youtube.com/@GoingInOnADHD"><img src="img/adhd.webp" alt="" style="object-position:80% 20%"><b>Going in on ADHD</b><span>Real research. No slogans.</span></a>
+  <a class="t" href="https://www.youtube.com/@FadsInHistory"><img src="img/fads.webp" alt="" style="object-position:50% 20%"><b>Fads in History</b><span>The crazes everyone had to have</span></a>
+  <a class="t" href="https://www.youtube.com/@LocalLegendsAndLandmarks"><img src="img/legends.webp" alt=""><b>Local Legends and Landmarks</b><span>Stories behind the places we pass</span></a>
+  <a class="t" href="https://www.youtube.com/@exploitersandmanipulators7016"><img src="img/exploiters.webp" alt=""><b>Exploiters and Manipulators</b><span>Con artists and the people they fooled</span></a>
+  <a class="t" href="https://www.youtube.com/@marklenington"><img src="img/mark.webp" alt="" style="object-position:50% 25%"><b>Mark Lenington</b><span>Commentary, from dial-up to AI</span></a>
+  <a class="t" href="https://www.youtube.com/@TheMarkShow" style="--c:#c22a3f"><b>The Mark Show</b><span>Real-world scams from the inside</span></a>
+  <a class="t" href="https://www.youtube.com/@LearnSomm"><img src="img/glasses.webp" alt=""><b>LearnSomm on YouTube</b><span>Tasting lessons and walk-throughs</span></a>
+  <a class="t" href="https://www.youtube.com/@Suggestorium" style="--c:#2449c8"><b>Suggestorium</b><span>One idea, built into a short film</span></a>
+  <a class="t" href="https://www.youtube.com/@bucklox" style="--c:#0d7a43"><b>bucklox</b><span>The legend and my real poker games</span></a>
+  <a class="t" href="https://marklenington.substack.com/subscribe"><img src="img/unirush.webp" alt="" style="object-position:22% 0"><b>UniRush</b><span>Unicycle racing. Get told when it's out.</span></a>
+</main>
+</div>
 
 <script>
 {
@@ -130,12 +102,12 @@ const leads={
   learncomida:{img:'comida',title:'Learn the food of the world',text:'Spin a wheel of dishes, ingredients, and cuisines.',btn:'Open LearnComida',url:'https://learncomida.com/'},
   kodaimoso:fan('Kodaimoso','kodaimoso'), talltales:fan('Extra Tall Tales','talltales'), adhd:fan('Going in on ADHD','adhd'),
   fads:fan('Fads in History','fads'), legends:fan('Local Legends and Landmarks','legends'),
-  markshow:fan('The Mark Show','talltales'), exploiters:fan('Exploiters and Manipulators','fads'), suggestorium:fan('Suggestorium','kodaimoso'),
+  markshow:fan('The Mark Show','mark'), exploiters:fan('Exploiters and Manipulators','exploiters'), suggestorium:fan('Suggestorium','kodaimoso'),
   unirush:{img:'unirush',title:'UniRush is coming to phones',text:'Subscribe and hear first when it lands on the App Store and Google Play.',btn:"Tell me when it's out",url:sub}
 };
 const raw=(new URLSearchParams(location.search).get('from')||'').toLowerCase(), from=/^[a-z0-9-]{1,30}$/.test(raw)?raw:'direct';
 const L=Object.hasOwn(leads,from)?leads[from]:null, $=id=>document.getElementById(id);
-if(L){ $('hero').classList.remove('wheel'); if(L.url===sub) $('newsletter').remove(); $('heroImg').src=`img/${L.img}.webp`; $('heroTitle').textContent=L.title; $('heroText').textContent=L.text; $('heroBtn').textContent=L.btn; $('heroBtn').href=L.url; }
+if(L){ $('hero').classList.remove('wheel'); if(L.img==='adhd') $('heroImg').style.objectPosition='86% 0'; if(L.url===sub){ const n=$('news'); n.href='https://learnsomm.com/'; n.textContent=L.img==='adhd'?'Visit my home channel':'Try LearnSomm free'; if(L.img==='adhd') n.href='https://www.youtube.com/@marklenington'; } $('heroImg').src=`img/${L.img}.webp`; $('heroTitle').textContent=L.title; $('heroText').textContent=L.text; $('heroBtn').textContent=L.btn; $('heroBtn').href=L.url; }
 for(const a of document.querySelectorAll('a[href^="https://"]')){
   const u=new URL(a.href);
   if(u.hostname.endsWith('youtube.com')) u.searchParams.set('sub_confirmation','1');
