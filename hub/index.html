@@ -13,86 +13,139 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Figtree:wght@400;600;800&display=swap">
 <style>
-:root{--ink:#1b1f2a;--sun:#ffc93c;--plum:#25101f;--wood:#4b3325}
+:root{--ink:#10131a;--sun:#ffc93c;--night:#0b0710;--wood:#4b3325;--a:#2ee6ff;--mono:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace}
 *{box-sizing:border-box;min-width:0;margin:0}
 html,body{height:100%}html{color-scheme:dark}
-body{background:var(--plum);color:#fff;font:16px/1.35 Figtree,"Segoe UI",system-ui,sans-serif}
+body{background:var(--night);color:#fff;font:16px/1.35 Figtree,"Segoe UI",system-ui,sans-serif;overflow:hidden}
 a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:3px solid var(--sun);outline-offset:-3px;z-index:3}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-/* One screen, one house cut open: the lead offer in the tower, then a room for each project. Phones stack them. */
+/* One screen, a wall of TV sets in a house: the big set on the left shows the home channel
+   (Mark's spin clip) until a channel on the wall is tuned in. Phones stack the two. */
 .page{height:100vh;height:100dvh;min-height:480px;display:grid;grid-template-columns:minmax(0,32fr) minmax(0,68fr)}
-.hero{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(14px,2vw,32px);text-shadow:0 2px 10px #000c}
-picture{display:contents}source{display:none}
-.hero>picture>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#000a,#0000 20%,#0000 36%,#25101ff2 70%)}
-.hero.house>picture>img{height:68%;object-position:50% 34%}.hero.house::after{background:linear-gradient(#0009,#0000 16%,#0000 46%,var(--plum) 67%)}
-.top{display:flex;justify-content:space-between;align-items:center}.top b{font-size:18px}.top a{font-weight:600;font-size:15px;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
-h1{font-size:clamp(25px,min(2.9vw,5.6vh),50px);line-height:1.05;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
-.hero p{font-size:clamp(15px,1.25vw,20px);margin:10px 0 16px;max-width:42ch}
-.cta{display:grid;gap:8px}
-.btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:6px 14px;font-weight:800;font-size:17px;background:var(--sun);color:var(--ink);text-shadow:none}
-.btn:hover{background:#ffdc7d}.btn.b{background:#fff}.btn.b:hover{background:#ffe9b0}
 
-.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:clamp(5px,.75vw,14px);padding:clamp(5px,.75vw,14px);background:linear-gradient(90deg,#3a261b,#5f4331 1.2%,var(--wood) 50%,#5f4331 98.8%,#3a261b)}
-.t{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(6px,.8vw,14px);text-shadow:0 1px 3px #000,0 2px 10px #000}
-.t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s,filter .3s}
-.t::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 45%,#000b 78%,#000d);box-shadow:inset 0 3px 9px #000b,inset 0 0 2px #000}
-.t:hover img,.t:focus-visible img{transform:scale(1.07);filter:brightness(1.2)}
-.t b{font-size:clamp(14px,1.3vw,22px);line-height:1.1;font-weight:800}
-.t span{font-size:clamp(13px,.95vw,16px);line-height:1.22;margin-top:3px}
+/* ---------- the big set ---------- */
+.hero{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(14px,2vw,32px);text-shadow:0 2px 14px #05070cf2,0 1px 2px #000;box-shadow:inset -3px 0 0 var(--a);transition:box-shadow .26s}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-4;opacity:0;transition:opacity .24s cubic-bezier(.16,1,.3,1)}
+.bg.on{opacity:1}
+video.bg{object-position:50% 22%}
+img.bg.on{animation:drift 14s ease-in-out infinite alternate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-3;background:linear-gradient(#05070cc7,#05070c30 24%,#05070c40 36%,#0b0710eb 64%,var(--night) 92%),radial-gradient(120% 60% at 50% 100%,color-mix(in srgb,var(--a) 26%,#0000),#0000 70%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#0000002b 2px 3px)}
+.zap{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;background:linear-gradient(#fff,#fff) 50% 50%/100% 3px no-repeat,repeating-linear-gradient(#ffffff38 0 1px,#0000 1px 4px)}
+.zap.go{animation:zap .26s cubic-bezier(.22,1,.36,1)}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#home{font-weight:800;font-size:18px;padding:6px 0;text-shadow:inherit}
+.top a{font-weight:600;font-size:15px;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+.bug{font:600 13px/1 var(--mono);letter-spacing:.06em;padding:5px 8px;background:#070a10cc;color:var(--a);border:1px solid color-mix(in srgb,var(--a) 60%,#0000);white-space:nowrap;text-shadow:none;transition:color .26s,border-color .26s}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff4d4d;margin-right:7px;animation:live 1.6s ease-in-out infinite}
+
+h1{font-size:clamp(25px,min(2.9vw,5.6vh),50px);line-height:1.05;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+h1.ch{font:700 clamp(30px,min(3.7vw,6.6vh),62px)/.98 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#ffe9b0;color:color-mix(in srgb,var(--a) 42%,#fff)}
+.hero p{font-size:clamp(15px,1.25vw,20px);margin:10px 0 16px;max-width:42ch}
+.stage.in h1,.stage.in p{animation:up .22s cubic-bezier(.22,1,.36,1) both}
+.stage.in p{animation-delay:.05s}
+.cta{display:grid;gap:8px}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:6px 14px;font-weight:800;font-size:17px;background:var(--sun);color:var(--ink);text-shadow:none;transition:transform .11s cubic-bezier(.4,0,.2,1),background .15s}
+.btn:hover{background:#ffdc7d}.btn.b{background:#fff}.btn.b:hover{background:#ffe9b0}.btn:active{transform:scale(.97)}
+
+/* The brands' own cursive wordmarks: white-on-clear pictures used as a mask, so they take any color. */
+.nm{display:block;filter:drop-shadow(0 2px 5px #000d)}
+.wm{display:block;width:100%;aspect-ratio:4/1;background:#ffe9b0;background:linear-gradient(color-mix(in srgb,var(--a) 38%,#fff3cf) 15%,color-mix(in srgb,var(--a) 88%,#fff3cf) 85%) 0 0/100% 100%;-webkit-mask:var(--wm) 0 100%/contain no-repeat;mask:var(--wm) 0 100%/contain no-repeat}
+.nm small{display:block;font:600 13px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-top:3px}
+h1.ch .wm{width:min(94%,52vh)}
+h1.ch small{font-size:clamp(15px,1.4vw,22px);margin-top:8px}
+
+/* ---------- the wall of sets ---------- */
+.tiles{position:relative;overflow:hidden;counter-reset:ch;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:clamp(5px,.75vw,14px);padding:clamp(5px,.75vw,14px);background:linear-gradient(90deg,#2a1b13,#553b2b 1.2%,#3a281d 50%,#553b2b 98.8%,#2a1b13)}
+.tiles::after{content:"";position:absolute;left:0;right:0;top:0;height:24%;pointer-events:none;background:linear-gradient(#0000,#ffffff0f,#0000);animation:roll 7s linear infinite}
+.t{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(6px,.8vw,14px);counter-increment:ch;background:#0b0d12;box-shadow:0 0 0 1px #5c4332,0 2px 8px #0009;text-shadow:0 1px 3px #000,0 2px 10px #000;animation:boot .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*45ms + 120ms)}
+.t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .25s}
+.t::after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(#0000 0 2px,#00000026 2px 3px),linear-gradient(#0000 40%,#06080dc4 76%,#06080deb);box-shadow:inset 0 3px 9px #000b,inset 0 0 2px #000}
+.t::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-left:3px solid var(--a);box-shadow:inset 0 0 0 2px var(--a),inset 0 0 0 3px #ffffff38,inset 0 0 30px color-mix(in srgb,var(--a) 60%,#0000);opacity:0;transition:opacity .18s cubic-bezier(.2,.8,.2,1)}
+.t.on::before{opacity:1}
+.t.on img{animation:kb 6s ease-in-out infinite alternate;filter:brightness(1.15)}
+.tiles.tuned .t:not(.on) img{filter:brightness(.68) saturate(.85)}
+.t.ping img{animation:ping .9s ease-out}
+.no,.kind{position:absolute;top:clamp(4px,.5vw,8px);font:600 13px/1 var(--mono);letter-spacing:.05em;font-style:normal;padding:3px 5px;background:#070a10cc;color:var(--a);text-shadow:none;transition:background .2s,color .2s}
+.no{left:clamp(4px,.5vw,8px)}.no::before{content:"CH " counter(ch,decimal-leading-zero)}
+.kind{right:clamp(4px,.5vw,8px);border:1px solid color-mix(in srgb,var(--a) 70%,#0000);padding:2px 5px}
+.t.on .no,.t.ping .no{background:var(--a);color:#070a10}
+.t .nm{font:700 clamp(15px,1.5vw,25px)/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#ffe9b0;color:color-mix(in srgb,var(--a) 40%,#fff)}
+.t .nm:not(:has(.wm)){border-left:3px solid var(--a);padding-left:7px}
+.t.on .wm{animation:sheen .9s ease-out}
+.t>span{font-size:clamp(13px,.95vw,16px);line-height:1.22;margin-top:4px;color:#ece7dd}
 /* Two projects share one room: each gets half the height. */
-.duo{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:clamp(4px,.5vw,8px)}.duo .t span{display:none}.duo .t::after{background:linear-gradient(#0000 25%,#000b 70%,#000d)}
-@media(max-height:640px),(max-width:1150px){.t span{display:none}}
+.duo{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:clamp(4px,.5vw,8px)}.duo .t>span,.duo .kind{display:none}.duo .t+.t{box-shadow:0 0 0 1px #5c4332,0 -2px 0 #2b1d14,0 2px 8px #0009}.duo .t::after{background:repeating-linear-gradient(#0000 0 2px,#00000026 2px 3px),linear-gradient(#0000 20%,#06080dc4 66%,#06080deb)}
+@media(max-height:640px),(max-width:1150px){.t>span,.kind{display:none}}
+
+@keyframes boot{0%{opacity:0;transform:scale(.6,.02);filter:brightness(5)}55%{opacity:1;transform:scale(1,1.03);filter:brightness(1.7)}100%{opacity:1;transform:none;filter:none}}
+@keyframes zap{0%{opacity:.95;transform:scaleY(.02)}35%{opacity:.55;transform:scaleY(1)}100%{opacity:0;transform:scaleY(1)}}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes drift{from{transform:scale(1.03)}to{transform:scale(1.12) translateY(-1.5%)}}
+@keyframes kb{from{transform:scale(1.05)}to{transform:scale(1.14) translate(-1.5%,-1.5%)}}
+@keyframes ping{0%{filter:brightness(1)}30%{filter:brightness(1.5)}100%{filter:brightness(1)}}
+@keyframes sheen{0%{background-size:100% 100%;filter:brightness(2.2)}100%{background-size:100% 100%;filter:brightness(1)}}
+@keyframes roll{from{transform:translateY(-110%)}to{transform:translateY(430%)}}
+@keyframes live{0%,100%{opacity:1}50%{opacity:.25}}
 
 @media(orientation:portrait){
  .page{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,38fr) minmax(0,62fr)}
- .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px;background:var(--wood)}
- .hero{padding:8px 14px 10px}
- .hero.house>picture>img{height:60%;object-position:52% 50%}.hero.house::after{background:linear-gradient(#0007,#0000 18%,#0000 34%,var(--plum) 59%)}
- h1{font-size:clamp(20px,min(6.4vw,3.4vh),46px)}.hero p{font-size:clamp(15px,2.2vw,20px);line-height:1.3;margin:5px 0 8px;max-width:none}
+ .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px}
+ .hero{padding:8px 14px 10px;box-shadow:inset 0 -3px 0 var(--a)}
+ .hero::before{background:linear-gradient(#05070cb0,#05070c1f 24%,#05070c40 42%,#0b0710e0 70%,var(--night))}
+ video.bg{object-position:50% 12%}
+ #home{font-size:16px}.bug{padding:4px 6px}
+ h1{font-size:clamp(20px,min(6.4vw,3.4vh),46px)}h1.ch{font-size:clamp(26px,min(8vw,4.4vh),54px)}h1.ch .wm{width:min(62%,30vh)}h1.ch small{font-size:14px;margin-top:4px}
+ .hero p{font-size:clamp(15px,2.2vw,20px);line-height:1.3;margin:5px 0 8px;max-width:none}
  .cta{grid-template-columns:1fr 1fr;gap:6px}.btn{font-size:clamp(15px,2.2vw,19px);min-height:44px;padding:4px 8px;line-height:1.1}
- .t{padding:5px 6px}.t b{font-size:clamp(13px,3.5vw,22px)}.t span{display:none}.duo{gap:4px}.duo .t{padding:3px 6px}
+ .t{padding:5px 6px}.t .nm{font-size:clamp(14px,3.9vw,24px)}.t>span,.kind{display:none}.duo{gap:4px}.duo .t{padding:3px 6px}
+ .no{top:3px;left:3px;padding:2px 4px}.duo .no{display:none}
 }
 @media(orientation:portrait) and (max-height:640px){.hero p{display:none}.cta{margin-top:8px}}
 @media(max-height:520px) and (orientation:landscape){
- .page{min-height:300px;grid-template-columns:minmax(0,34fr) minmax(0,66fr)}.hero{padding:8px 12px}.hero p{display:none}h1{font-size:19px}.cta{margin-top:8px;grid-template-columns:1fr 1fr}.btn{font-size:14px;min-height:44px;line-height:1.1;padding:4px 8px}
- .t{padding:4px 5px}.t b{font-size:13px}
+ .page{min-height:300px;grid-template-columns:minmax(0,34fr) minmax(0,66fr)}.hero{padding:8px 12px}.hero p{display:none}h1{font-size:19px}h1.ch{font-size:24px}h1.ch .wm{width:70%}.cta{margin-top:8px;grid-template-columns:1fr 1fr}.btn{font-size:14px;min-height:44px;line-height:1.1;padding:4px 8px}
+ .t{padding:4px 5px}.t .nm{font-size:14px}.bug{display:none}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div class="page">
-<header class="hero house" id="hero">
-  <picture><source media="(orientation:portrait)" srcset="img/house/p-hero.webp"><img src="img/house/d-hero.webp" alt="" id="heroImg"></picture>
-  <div class="top"><b>Mark Lenington</b><a href="../about.html">About me</a></div>
-  <div>
+<header class="hero" id="hero">
+  <video class="bg on" id="vid" src="vid/mark-spin.mp4" poster="vid/mark-spin.webp" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+  <img class="bg" id="artA" alt=""><img class="bg" id="artB" alt="">
+  <i class="zap" id="zap"></i>
+  <div class="top"><button id="home" type="button" title="Back to the home channel">Mark Lenington</button><span class="bug" id="bug"><i class="dot"></i>CH 00 · LIVE</span><a href="../about.html">About me</a></div>
+  <div class="stage" id="stage">
     <h1 id="heroTitle">Learn wine, food, and drinks by spinning a wheel</h1>
     <p id="heroText">A free LearnSomm account comes with a starter pair of wheels, coffee or tea.</p>
     <div class="cta"><a class="btn" id="heroBtn" href="https://learnsomm.com/">Start free at LearnSomm</a>
     <a class="btn b" id="news" href="https://marklenington.substack.com/subscribe">Get my free newsletter</a></div>
   </div>
 </header>
-<main class="tiles">
-  <a class="t" href="https://learnsomm.com/"><picture><source media="(orientation:portrait)" srcset="img/house/p-learnsomm.webp"><img src="img/house/d-learnsomm.webp" alt=""></picture><b>LearnSomm</b><span>Wine, spirits, coffee, tea, and food</span></a>
-  <a class="t" href="https://studyspinners.com/"><picture><source media="(orientation:portrait)" srcset="img/house/p-studyspinners.webp"><img src="img/house/d-studyspinners.webp" alt=""></picture><b>StudySpinners</b><span>Study wheels for school and beyond</span></a>
-  <div class="duo"><a class="t" href="https://learncomida.com/"><picture><source media="(orientation:portrait)" srcset="img/house/p-learncomida.webp"><img src="img/house/d-learncomida.webp" alt=""></picture><b>LearnComida</b><span>Cuisines and cooking from around the world</span></a>
-  <a class="t" href="https://learnmocktails.com/"><img src="img/mocktails.webp" alt=""><b>LearnMocktails</b><span>Great drinks with no alcohol</span></a></div>
-  <a class="t" href="https://www.youtube.com/@Kodaimoso"><picture><source media="(orientation:portrait)" srcset="img/house/p-kodaimoso.webp"><img src="img/house/d-kodaimoso.webp" alt=""></picture><b>Kodaimoso</b><span>Wordless films about how things are made</span></a>
-  <a class="t" href="https://www.youtube.com/@ExtraTallTales"><picture><source media="(orientation:portrait)" srcset="img/house/p-talltales.webp"><img src="img/house/d-talltales.webp" alt=""></picture><b>Extra Tall Tales</b><span>Alone on a luxury submarine, and more</span></a>
-  <a class="t" href="https://www.youtube.com/@GoingInOnADHD"><picture><source media="(orientation:portrait)" srcset="img/house/p-adhd.webp"><img src="img/house/d-adhd.webp" alt=""></picture><b>Going in on ADHD</b><span>Real research. No slogans.</span></a>
-  <a class="t" href="https://www.youtube.com/@FadsInHistory"><picture><source media="(orientation:portrait)" srcset="img/house/p-fads.webp"><img src="img/house/d-fads.webp" alt=""></picture><b>Fads in History</b><span>The crazes everyone had to have</span></a>
-  <a class="t" href="https://www.youtube.com/@LocalLegendsAndLandmarks"><picture><source media="(orientation:portrait)" srcset="img/house/p-legends.webp"><img src="img/house/d-legends.webp" alt=""></picture><b>Local Legends and Landmarks</b><span>Stories behind the places we pass</span></a>
-  <a class="t" href="https://www.youtube.com/@exploitersandmanipulators7016"><picture><source media="(orientation:portrait)" srcset="img/house/p-exploiters.webp"><img src="img/house/d-exploiters.webp" alt=""></picture><b>Exploiters and Manipulators</b><span>Con artists and the people they fooled</span></a>
-  <a class="t" href="https://www.youtube.com/@marklenington"><picture><source media="(orientation:portrait)" srcset="img/house/p-mark.webp"><img src="img/house/d-mark.webp" alt=""></picture><b>Mark Lenington</b><span>Commentary, from dial-up to AI</span></a>
-  <a class="t" href="https://www.youtube.com/@The-Mark-Show"><picture><source media="(orientation:portrait)" srcset="img/house/p-markshow.webp"><img src="img/house/d-markshow.webp" alt=""></picture><b>The Mark Show</b><span>Talk show, sketch comedy, and longer pieces</span></a>
-  <a class="t" href="https://www.youtube.com/@LearnSomm"><picture><source media="(orientation:portrait)" srcset="img/house/p-somm-video.webp"><img src="img/house/d-somm-video.webp" alt=""></picture><b>LearnSomm on YouTube</b><span>Tasting lessons and walk-throughs</span></a>
-  <a class="t" href="https://www.youtube.com/@Suggestorium"><picture><source media="(orientation:portrait)" srcset="img/house/p-suggestorium.webp"><img src="img/house/d-suggestorium.webp" alt=""></picture><b>Suggestorium</b><span>One idea, built into a short film</span></a>
-  <a class="t" href="https://www.youtube.com/@bucklox"><picture><source media="(orientation:portrait)" srcset="img/house/p-bucklox.webp"><img src="img/house/d-bucklox.webp" alt=""></picture><b>bucklox</b><span>The legend and my real poker games</span></a>
-  <a class="t" href="https://marklenington.substack.com/subscribe"><picture><source media="(orientation:portrait)" srcset="img/house/p-unirush.webp"><img src="img/house/d-unirush.webp" alt=""></picture><b>UniRush</b><span>Unicycle racing. Get told when it's out.</span></a>
+<main class="tiles" id="wall">
+  <a class="t" style="--a:#e0607f" data-kind="WEB" data-go="Start free at LearnSomm" href="https://learnsomm.com/"><picture><source media="(orientation:portrait)" srcset="img/house/p-learnsomm.webp"><img src="img/house/d-learnsomm.webp" alt=""></picture><i class="no"></i><i class="kind">WEB</i><b class="nm"><span class="wm" style="--wm:url(img/brand/learnsomm.webp)"></span><span class="sr">LearnSomm</span></b><span>Wine, spirits, coffee, tea, and food</span></a>
+  <a class="t" style="--a:#e5a93c" data-kind="WEB" data-go="Open StudySpinners" href="https://studyspinners.com/"><picture><source media="(orientation:portrait)" srcset="img/house/p-studyspinners.webp"><img src="img/house/d-studyspinners.webp" alt=""></picture><i class="no"></i><i class="kind">WEB</i><b class="nm"><span class="wm" style="--wm:url(img/brand/studyspinners.webp)"></span><span class="sr">StudySpinners</span></b><span>Study wheels for school and beyond</span></a>
+  <div class="duo"><a class="t" style="--a:#f0824c" data-kind="WEB" data-go="Open LearnComida" href="https://learncomida.com/"><picture><source media="(orientation:portrait)" srcset="img/house/p-learncomida.webp"><img src="img/house/d-learncomida.webp" alt=""></picture><i class="no"></i><i class="kind">WEB</i><b class="nm"><span class="wm" style="--wm:url(img/brand/learncomida.webp)"></span><span class="sr">LearnComida</span></b><span>Cuisines and cooking from around the world</span></a>
+  <a class="t" style="--a:#38c9b0" data-kind="WEB" data-go="Open LearnMocktails" href="https://learnmocktails.com/"><img src="img/mocktails.webp" alt=""><i class="no"></i><i class="kind">WEB</i><b class="nm"><span class="wm" style="--wm:url(img/brand/learnmocktails.webp)"></span><span class="sr">LearnMocktails</span></b><span>Great drinks with no alcohol</span></a></div>
+  <a class="t" style="--a:#6ea8e5" data-kind="YT" href="https://www.youtube.com/@Kodaimoso"><picture><source media="(orientation:portrait)" srcset="img/house/p-kodaimoso.webp"><img src="img/house/d-kodaimoso.webp" alt=""></picture><i class="no"></i><i class="kind">YT</i><b class="nm">Kodaimoso</b><span>Wordless films about how things are made</span></a>
+  <a class="t" style="--a:#d9ad63" data-kind="YT" href="https://www.youtube.com/@ExtraTallTales"><picture><source media="(orientation:portrait)" srcset="img/house/p-talltales.webp"><img src="img/house/d-talltales.webp" alt=""></picture><i class="no"></i><i class="kind">YT</i><b class="nm">Extra Tall Tales</b><span>Alone on a luxury submarine, and more</span></a>
+  <a class="t" style="--a:#4f9dff" data-kind="YT" href="https://www.youtube.com/@GoingInOnADHD"><picture><source media="(orientation:portrait)" srcset="img/house/p-adhd.webp"><img src="img/house/d-adhd.webp" alt=""></picture><i class="no"></i><i class="kind">YT</i><b class="nm">Going in on ADHD</b><span>Real research. No slogans.</span></a>
+  <a class="t" style="--a:#b57ce8" data-kind="YT" href="https://www.youtube.com/@FadsInHistory"><picture><source media="(orientation:portrait)" srcset="img/house/p-fads.webp"><img src="img/house/d-fads.webp" alt=""></picture><i class="no"></i><i class="kind">YT</i><b class="nm">Fads in History</b><span>The crazes everyone had to have</span></a>
+  <a class="t" style="--a:#58c46c" data-kind="YT" href="https://www.youtube.com/@LocalLegendsAndLandmarks"><picture><source media="(orientation:portrait)" srcset="img/house/p-legends.webp"><img src="img/house/d-legends.webp" alt=""></picture><i class="no"></i><i class="kind">YT</i><b class="nm">Local Legends and Landmarks</b><span>Stories behind the places we pass</span></a>
+  <a class="t" style="--a:#e86a6a" data-kind="YT" href="https://www.youtube.com/@exploitersandmanipulators7016"><picture><source media="(orientation:portrait)" srcset="img/house/p-exploiters.webp"><img src="img/house/d-exploiters.webp" alt=""></picture><i class="no"></i><i class="kind">YT</i><b class="nm">Exploiters and Manipulators</b><span>Con artists and the people they fooled</span></a>
+  <a class="t" style="--a:#2ee6ff" data-kind="YT" href="https://www.youtube.com/@marklenington"><picture><source media="(orientation:portrait)" srcset="img/house/p-mark.webp"><img src="img/house/d-mark.webp" alt=""></picture><i class="no"></i><i class="kind">YT</i><b class="nm">Mark Lenington</b><span>Commentary, from dial-up to AI</span></a>
+  <a class="t" style="--a:#f05568" data-kind="YT" href="https://www.youtube.com/@The-Mark-Show"><picture><source media="(orientation:portrait)" srcset="img/house/p-markshow.webp"><img src="img/house/d-markshow.webp" alt=""></picture><i class="no"></i><i class="kind">YT</i><b class="nm">The Mark Show</b><span>Talk show, sketch comedy, and longer pieces</span></a>
+  <a class="t" style="--a:#e0607f" data-kind="YT" href="https://www.youtube.com/@LearnSomm"><picture><source media="(orientation:portrait)" srcset="img/house/p-somm-video.webp"><img src="img/house/d-somm-video.webp" alt=""></picture><i class="no"></i><i class="kind">YT</i><b class="nm"><span class="wm" style="--wm:url(img/brand/learnsomm.webp)"></span><span class="sr">LearnSomm</span><small>on YouTube</small></b><span>Tasting lessons and walk-throughs</span></a>
+  <a class="t" style="--a:#f2c94c" data-kind="YT" href="https://www.youtube.com/@Suggestorium"><picture><source media="(orientation:portrait)" srcset="img/house/p-suggestorium.webp"><img src="img/house/d-suggestorium.webp" alt=""></picture><i class="no"></i><i class="kind">YT</i><b class="nm">Suggestorium</b><span>One idea, built into a short film</span></a>
+  <a class="t" style="--a:#2ecc71" data-kind="YT" href="https://www.youtube.com/@bucklox"><picture><source media="(orientation:portrait)" srcset="img/house/p-bucklox.webp"><img src="img/house/d-bucklox.webp" alt=""></picture><i class="no"></i><i class="kind">YT</i><b class="nm">bucklox</b><span>The legend and my real poker games</span></a>
+  <a class="t" style="--a:#ff7a2f" data-kind="GAME" data-go="Tell me when it's out" href="https://marklenington.substack.com/subscribe"><picture><source media="(orientation:portrait)" srcset="img/house/p-unirush.webp"><img src="img/house/d-unirush.webp" alt=""></picture><i class="no"></i><i class="kind">GAME</i><b class="nm">UniRush</b><span>Unicycle racing. Get told when it's out.</span></a>
 </main>
 </div>
 
@@ -113,13 +166,60 @@ const leads={
 };
 const raw=(new URLSearchParams(location.search).get('from')||'').toLowerCase(), from=/^[a-z0-9-]{1,30}$/.test(raw)?raw:'direct';
 const L=Object.hasOwn(leads,from)?leads[from]:null, $=id=>document.getElementById(id);
-if(L){ $('hero').classList.remove('house'); $('hero').querySelector('source').remove(); if(L.img==='adhd') $('heroImg').style.objectPosition='86% 0'; if(L.url===sub){ const n=$('news'); n.href='https://learnsomm.com/'; n.textContent=L.img==='adhd'?'Visit my home channel':'Try LearnSomm free'; if(L.img==='adhd') n.href='https://www.youtube.com/@marklenington'; } $('heroImg').src=`img/${L.img}.webp`; $('heroTitle').textContent=L.title; $('heroText').textContent=L.text; $('heroBtn').textContent=L.btn; $('heroBtn').href=L.url; }
+if(L){ if(L.url===sub){ const n=$('news'); n.href='https://learnsomm.com/'; n.textContent=L.img==='adhd'?'Visit my home channel':'Try LearnSomm free'; if(L.img==='adhd') n.href='https://www.youtube.com/@marklenington'; } $('heroTitle').textContent=L.title; $('heroText').textContent=L.text; $('heroBtn').textContent=L.btn; $('heroBtn').href=L.url; }
 for(const a of document.querySelectorAll('a[href^="https://"]')){
   const u=new URL(a.href);
   if(u.hostname.endsWith('youtube.com')) u.searchParams.set('sub_confirmation','1');
   else { u.searchParams.set('utm_source','hub'); u.searchParams.set('utm_medium','link'); u.searchParams.set('utm_campaign',from); }
   a.href=u.href;
 }
+
+// The big set. Home channel = the spin clip (or the lead picture for a ?from= link).
+// Mouse: pointing at a set tunes it in, and a click opens it. Touch: the first tap tunes it in, the second opens it
+// (so does the yellow button). Keyboard: focus tunes, Enter opens, arrow keys move around the wall.
+const hero=$('hero'), wall=$('wall'), vid=$('vid'), arts=[$('artA'),$('artB')], zap=$('zap'), stage=$('stage'), h1=$('heroTitle'), txt=$('heroText'), btn=$('heroBtn'), bug=$('bug');
+const tiles=[...wall.querySelectorAll('.t')], still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const KIND={WEB:'WEBSITE',YT:'YOUTUBE',GAME:'GAME'};
+const home={title:h1.textContent,text:txt.textContent,btn:btn.textContent,url:btn.href,art:L?`img/${L.img}.webp`:'',pos:L&&L.img==='adhd'?'86% 0':''};
+tiles.forEach((t,i)=>{ t.style.setProperty('--i',i); t.dataset.n=String(i+1).padStart(2,'0'); });
+if(still){ vid.removeAttribute('autoplay'); vid.pause(); }
+let cur, lock=null, timer=0, ptr='mouse', k=0;
+const again=(el,c)=>{ el.classList.remove(c); void el.offsetWidth; el.classList.add(c); };
+function show(t){
+  if(t===cur) return; cur=t;
+  for(const x of tiles) x.classList.toggle('on',x===t);
+  wall.classList.toggle('tuned',!!t);
+  hero.style.setProperty('--a',t?t.style.getPropertyValue('--a'):'#2ee6ff');
+  const im=t&&t.querySelector('img'), src=t?(im.currentSrc||im.src):home.art;
+  if(src){ k^=1; arts[k].style.objectPosition=t?'':home.pos; arts[k].src=src; arts[k].classList.add('on'); arts[k^1].classList.remove('on'); vid.classList.remove('on'); vid.pause(); }
+  else { arts[0].classList.remove('on'); arts[1].classList.remove('on'); vid.classList.add('on'); if(!still) vid.play().catch(()=>{}); }
+  if(t){ h1.className='ch'; h1.replaceChildren(...[...t.querySelector('.nm').childNodes].map(n=>n.cloneNode(true)));
+    txt.textContent=t.querySelector(':scope>span').textContent; btn.textContent=t.dataset.go||'Watch on YouTube'; btn.href=t.href;
+    bug.textContent=`CH ${t.dataset.n} · ${KIND[t.dataset.kind]}`; }
+  else { h1.className=''; h1.textContent=home.title; txt.textContent=home.text; btn.textContent=home.btn; btn.href=home.url;
+    bug.innerHTML='<i class="dot"></i>CH 00 · LIVE'; }
+  if(!still){ again(zap,'go'); again(stage,'in'); }
+}
+const back=()=>{ clearTimeout(timer); timer=setTimeout(()=>show(lock),320); };
+addEventListener('pointerdown',e=>{ ptr=e.pointerType||'mouse'; },true);
+for(const t of tiles){
+  t.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse'){ clearTimeout(timer); show(t); } });
+  t.addEventListener('focus',()=>{ clearTimeout(timer); show(t); });
+  t.addEventListener('click',e=>{ if(ptr!=='mouse'&&e.detail>0&&lock!==t){ e.preventDefault(); lock=t; clearTimeout(timer); show(t); } });
+}
+wall.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') back(); });
+wall.addEventListener('focusout',e=>{ if(!wall.contains(e.relatedTarget)&&ptr==='mouse') back(); });
+$('home').addEventListener('click',()=>{ lock=null; clearTimeout(timer); show(null); });
+wall.addEventListener('keydown',e=>{
+  const d={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key], a=document.activeElement;
+  if(!d||!tiles.includes(a)) return;
+  const c=r=>[r.left+r.width/2,r.top+r.height/2], [x,y]=c(a.getBoundingClientRect()); let best=null, bd=1e9;
+  for(const t of tiles){ if(t===a) continue; const [tx,ty]=c(t.getBoundingClientRect()), along=(tx-x)*d[0]+(ty-y)*d[1], across=Math.abs((tx-x)*d[1])+Math.abs((ty-y)*d[0]); if(along>4){ const s=along+across*3; if(s<bd){ bd=s; best=t; } } }
+  if(best){ e.preventDefault(); best.focus(); }
+});
+show(null);
+// A little life on the wall while nobody is pointing at it: one set at a time brightens for a moment.
+if(!still) setInterval(()=>{ if(cur||document.hidden) return; const t=tiles[Math.random()*tiles.length|0]; t.classList.add('ping'); setTimeout(()=>t.classList.remove('ping'),900); },2400);
 }
 </script>
 </body>
