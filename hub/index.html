@@ -51,8 +51,19 @@ h1.ch{font:700 clamp(30px,min(3.7vw,6.6vh),62px)/.98 "Barlow Condensed","Arial N
 .stage.in h1,.stage.in p{animation:up .22s cubic-bezier(.22,1,.36,1) both}
 .stage.in p{animation-delay:.05s}
 .cta{display:grid;gap:8px}
-.btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:6px 14px;font-weight:800;font-size:17px;background:var(--sun);color:var(--ink);text-shadow:none;transition:transform .11s cubic-bezier(.4,0,.2,1),background .15s}
-.btn:hover{background:#ffdc7d}.btn.b{background:#fff}.btn.b:hover{background:#ffe9b0}.btn:active{transform:scale(.97)}
+/* Buttons and the email slot are Gemini art (img/btn), cut in three so the round ends never stretch. */
+[hidden]{display:none!important}
+.btn,.sub input{min-height:48px;border:solid #0000;border-width:0 24px;border-image:url(img/btn/amber.webp) 0 72 fill/0 36px stretch;background:linear-gradient(var(--fill),var(--fill)) 50% 50%/calc(100% - 56px) calc(100% - 16px) no-repeat border-box;--fill:#fcd150}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 0;font-weight:800;font-size:17px;line-height:1.1;color:var(--ink);text-shadow:0 1px 0 #fff7;transition:transform .11s cubic-bezier(.4,0,.2,1),filter .15s}
+.btn.b{border-image-source:url(img/btn/cream.webp);--fill:#fdeecd}
+.btn:hover{filter:brightness(1.1) drop-shadow(0 0 10px #ffc93c66)}.btn:active{transform:scale(.97) translateY(1px);filter:brightness(.9)}
+.btn:focus-visible,.sub input:focus-visible{outline-offset:2px;border-radius:26px}
+.sub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+.sub input{width:100%;border-image-source:url(img/btn/slot.webp);--fill:#121419;padding:6px 0;font:600 17px/1.2 Figtree,"Segoe UI",system-ui,sans-serif;color:#e4fbff;caret-color:var(--a)}
+.sub input::placeholder{color:#9cc3cf;opacity:1}
+.sub .btn{padding:6px 2px}
+.rot{display:inline-block;color:var(--sun);transform-origin:50% 100%}
+.rot.flip{animation:flip .42s cubic-bezier(.22,1,.36,1)}
 
 /* The brands' own cursive wordmarks: white-on-clear pictures used as a mask, so they take any color. */
 .nm{display:block;filter:drop-shadow(0 2px 5px #000d)}
@@ -92,6 +103,7 @@ h1.ch small{font-size:clamp(15px,1.4vw,22px);margin-top:8px}
 @keyframes ping{0%{filter:brightness(1)}30%{filter:brightness(1.5)}100%{filter:brightness(1)}}
 @keyframes sheen{0%{background-size:100% 100%;filter:brightness(2.2)}100%{background-size:100% 100%;filter:brightness(1)}}
 @keyframes roll{from{transform:translateY(-110%)}to{transform:translateY(430%)}}
+@keyframes flip{from{opacity:0;transform:translateY(.35em) rotateX(-70deg)}to{opacity:1;transform:none}}
 @keyframes live{0%,100%{opacity:1}50%{opacity:.25}}
 
 @media(orientation:portrait){
@@ -103,13 +115,14 @@ h1.ch small{font-size:clamp(15px,1.4vw,22px);margin-top:8px}
  #home{font-size:16px}.bug{padding:4px 6px}
  h1{font-size:clamp(20px,min(6.4vw,3.4vh),46px)}h1.ch{font-size:clamp(26px,min(8vw,4.4vh),54px)}h1.ch .wm{width:min(62%,30vh)}h1.ch small{font-size:14px;margin-top:4px}
  .hero p{font-size:clamp(15px,2.2vw,20px);line-height:1.3;margin:5px 0 8px;max-width:none}
- .cta{grid-template-columns:1fr 1fr;gap:6px}.btn{font-size:clamp(15px,2.2vw,19px);min-height:44px;padding:4px 8px;line-height:1.1}
+ .cta{grid-template-columns:1fr 1fr;gap:6px}.sub,#surprise{grid-column:1/-1}.btn,.sub input{min-height:44px;border-width:0 22px;border-image-width:0 33px}.btn{font-size:clamp(15px,2.2vw,19px)}
+ h1 br{display:none}
  .t{padding:5px 6px}.t .nm{font-size:clamp(14px,3.9vw,24px)}.t>span,.kind{display:none}.duo{gap:4px}.duo .t{padding:3px 6px}
  .no{top:3px;left:3px;padding:2px 4px}.duo .no{display:none}
 }
 @media(orientation:portrait) and (max-height:640px){.hero p{display:none}.cta{margin-top:8px}}
 @media(max-height:520px) and (orientation:landscape){
- .page{min-height:300px;grid-template-columns:minmax(0,34fr) minmax(0,66fr)}.hero{padding:8px 12px}.hero p{display:none}h1{font-size:19px}h1.ch{font-size:24px}h1.ch .wm{width:70%}.cta{margin-top:8px;grid-template-columns:1fr 1fr}.btn{font-size:14px;min-height:44px;line-height:1.1;padding:4px 8px}
+ .page{min-height:300px;grid-template-columns:minmax(0,34fr) minmax(0,66fr)}.hero{padding:8px 12px}.hero p{display:none}h1{font-size:19px}h1.ch{font-size:24px}h1.ch .wm{width:70%}.cta{margin-top:8px;grid-template-columns:1fr 1fr;gap:6px}.sub,#surprise{grid-column:1/-1}.btn,.sub input{min-height:44px;border-width:0 22px;border-image-width:0 33px}.btn{font-size:15px}h1 br{display:none}
  .t{padding:4px 5px}.t .nm{font-size:14px}.bug{display:none}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
@@ -123,10 +136,19 @@ h1.ch small{font-size:clamp(15px,1.4vw,22px);margin-top:8px}
   <i class="zap" id="zap"></i>
   <div class="top"><button id="home" type="button" title="Back to the home channel">Mark Lenington</button><span class="bug" id="bug"><i class="dot"></i>CH 00 · LIVE</span><a href="../about.html">About me</a></div>
   <div class="stage" id="stage">
-    <h1 id="heroTitle">Learn wine, food, and drinks by spinning a wheel</h1>
-    <p id="heroText">A free LearnSomm account comes with a starter pair of wheels, coffee or tea.</p>
-    <div class="cta"><a class="btn" id="heroBtn" href="https://learnsomm.com/">Start free at LearnSomm</a>
-    <a class="btn b" id="news" href="https://marklenington.substack.com/subscribe">Get my free newsletter</a></div>
+    <h1 id="heroTitle"><span class="sr">I make films, study wheels, games, and shows.</span><span aria-hidden="true">I make<br> <span class="rot" id="rot">films.</span></span></h1>
+    <p id="heroText">Get the next one first. One free newsletter, straight to your inbox.</p>
+    <div class="cta">
+      <form class="sub" id="sub" action="https://marklenington.substack.com/subscribe" method="get">
+        <label class="sr" for="em">Your email address</label>
+        <input id="em" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com">
+        <input type="hidden" name="utm_source" value="hub"><input type="hidden" name="utm_medium" value="link"><input type="hidden" name="utm_campaign" id="utmc" value="direct">
+        <button class="btn" type="submit">Subscribe free</button>
+      </form>
+      <button class="btn b" id="surprise" type="button" hidden>Surprise me</button>
+      <a class="btn" id="heroBtn" href="https://marklenington.substack.com/subscribe" hidden>Get my free newsletter</a>
+      <a class="btn b" id="news" href="https://marklenington.substack.com/subscribe" hidden>Get my free newsletter</a>
+    </div>
   </div>
 </header>
 <main class="tiles" id="wall">
@@ -166,7 +188,11 @@ const leads={
 };
 const raw=(new URLSearchParams(location.search).get('from')||'').toLowerCase(), from=/^[a-z0-9-]{1,30}$/.test(raw)?raw:'direct';
 const L=Object.hasOwn(leads,from)?leads[from]:null, $=id=>document.getElementById(id);
-if(L){ if(L.url===sub){ const n=$('news'); n.href='https://learnsomm.com/'; n.textContent=L.img==='adhd'?'Visit my home channel':'Try LearnSomm free'; if(L.img==='adhd') n.href='https://www.youtube.com/@marklenington'; } $('heroTitle').textContent=L.title; $('heroText').textContent=L.text; $('heroBtn').textContent=L.btn; $('heroBtn').href=L.url; }
+// A site lead keeps its own two buttons; everyone else gets the newsletter box and Surprise me.
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('utmc').value=from;
+if(!L&&still) $('heroTitle').textContent='I make films, tools, and games.';
+if(L){ $('heroTitle').textContent=L.title; $('heroText').textContent=L.text; $('heroBtn').textContent=L.btn; $('heroBtn').href=L.url; }
 for(const a of document.querySelectorAll('a[href^="https://"]')){
   const u=new URL(a.href);
   if(u.hostname.endsWith('youtube.com')) u.searchParams.set('sub_confirmation','1');
@@ -178,9 +204,9 @@ for(const a of document.querySelectorAll('a[href^="https://"]')){
 // Mouse: pointing at a set tunes it in, and a click opens it. Touch: the first tap tunes it in, the second opens it
 // (so does the yellow button). Keyboard: focus tunes, Enter opens, arrow keys move around the wall.
 const hero=$('hero'), wall=$('wall'), vid=$('vid'), arts=[$('artA'),$('artB')], zap=$('zap'), stage=$('stage'), h1=$('heroTitle'), txt=$('heroText'), btn=$('heroBtn'), bug=$('bug');
-const tiles=[...wall.querySelectorAll('.t')], still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const tiles=[...wall.querySelectorAll('.t')], form=$('sub'), lucky=$('surprise'), news=$('news');
 const KIND={WEB:'WEBSITE',YT:'YOUTUBE',GAME:'GAME'};
-const home={title:h1.textContent,text:txt.textContent,btn:btn.textContent,url:btn.href,art:L?`img/${L.img}.webp`:'',pos:L&&L.img==='adhd'?'86% 0':''};
+const home={html:h1.innerHTML,news:!L||L.url===sub,text:txt.textContent,btn:btn.textContent,url:btn.href,art:L?`img/${L.img}.webp`:'',pos:L&&L.img==='adhd'?'86% 0':''};
 tiles.forEach((t,i)=>{ t.style.setProperty('--i',i); t.dataset.n=String(i+1).padStart(2,'0'); });
 if(still){ vid.removeAttribute('autoplay'); vid.pause(); }
 let cur, lock=null, timer=0, ptr='mouse', k=0;
@@ -193,10 +219,11 @@ function show(t){
   const im=t&&t.querySelector('img'), src=t?(im.currentSrc||im.src):home.art;
   if(src){ k^=1; arts[k].style.objectPosition=t?'':home.pos; arts[k].src=src; arts[k].classList.add('on'); arts[k^1].classList.remove('on'); vid.classList.remove('on'); vid.pause(); }
   else { arts[0].classList.remove('on'); arts[1].classList.remove('on'); vid.classList.add('on'); if(!still) vid.play().catch(()=>{}); }
+  const box=!t&&home.news; form.hidden=lucky.hidden=!box; btn.hidden=news.hidden=box;
   if(t){ h1.className='ch'; h1.replaceChildren(...[...t.querySelector('.nm').childNodes].map(n=>n.cloneNode(true)));
     txt.textContent=t.querySelector(':scope>span').textContent; btn.textContent=t.dataset.go||'Watch on YouTube'; btn.href=t.href;
     bug.textContent=`CH ${t.dataset.n} · ${KIND[t.dataset.kind]}`; }
-  else { h1.className=''; h1.textContent=home.title; txt.textContent=home.text; btn.textContent=home.btn; btn.href=home.url;
+  else { h1.className=''; h1.innerHTML=home.html; txt.textContent=home.text; btn.textContent=home.btn; btn.href=home.url;
     bug.innerHTML='<i class="dot"></i>CH 00 · LIVE'; }
   if(!still){ again(zap,'go'); again(stage,'in'); }
 }
@@ -217,7 +244,13 @@ wall.addEventListener('keydown',e=>{
   for(const t of tiles){ if(t===a) continue; const [tx,ty]=c(t.getBoundingClientRect()), along=(tx-x)*d[0]+(ty-y)*d[1], across=Math.abs((tx-x)*d[1])+Math.abs((ty-y)*d[0]); if(along>4){ const s=along+across*3; if(s<bd){ bd=s; best=t; } } }
   if(best){ e.preventDefault(); best.focus(); }
 });
+lucky.addEventListener('click',()=>{ const o=tiles.filter(t=>t!==cur); lock=o[Math.random()*o.length|0]; clearTimeout(timer); show(lock); });
+// An empty box still opens the sign-up page, just without an empty email in the address.
+form.addEventListener('submit',()=>{ const e=$('em'); e.disabled=!e.value.trim(); setTimeout(()=>{ e.disabled=false; },0); });
 show(null);
+// Station ident: the last word of "I make ..." keeps changing while the home channel is on.
+const made=['films.','study wheels.','games.','a talk show.','documentaries.','tall tales.','sketch comedy.','tools.']; let mi=0;
+if(!still) setInterval(()=>{ const r=$('rot'); if(!r||document.hidden) return; r.textContent=made[mi=(mi+1)%made.length]; again(r,'flip'); },2200);
 // A little life on the wall while nobody is pointing at it: one set at a time brightens for a moment.
 if(!still) setInterval(()=>{ if(cur||document.hidden) return; const t=tiles[Math.random()*tiles.length|0]; t.classList.add('ping'); setTimeout(()=>t.classList.remove('ping'),900); },2400);
 }
