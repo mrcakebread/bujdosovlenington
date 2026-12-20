@@ -13,118 +13,141 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Figtree:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
-:root{--ink:#10131a;--sun:#ffc93c;--night:#0b0710;--wood:#4b3325;--a:#2ee6ff;--mono:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace}
+/* v7, "the 65mm projection deck" (direction and art sheet by Gemini, Dec 19, 2026):
+   matte obsidian glass, graphite hairlines, tungsten gold for what is live, optical cyan for what you point at.
+   One screen: the monitor on the left plays the home channel (Mark's spin clip) until a slide on the deck is tuned in. */
+:root{--bg:#0a0b0e;--card:#12141a;--line:#262a36;--line2:#353b4b;--gold:#f0c25a;--gold2:#ffd06a;--brass:#c9972e;--cyan:#4ce1f2;--text:#f4f5f7;--soft:#d8dce6;--mute:#9aa2b2;--a:var(--cyan);
+ --head:"Space Grotesk","Segoe UI",system-ui,sans-serif;--body:Inter,"Segoe UI",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
 *{box-sizing:border-box;min-width:0;margin:0}
 html,body{height:100%}html{color-scheme:dark}
-body{background:var(--night);color:#fff;font:16px/1.35 Figtree,"Segoe UI",system-ui,sans-serif;overflow:hidden}
+body{background:var(--bg);color:var(--text);font:15px/1.4 var(--body);overflow:hidden}
+/* Gemini's 65mm grain over everything, very faint */
+body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;background:url(img/deck/grain.webp) 0 0/240px;mix-blend-mode:overlay;opacity:.035}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-:focus-visible{outline:3px solid var(--sun);outline-offset:-3px;z-index:3}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
 
-/* One screen, a wall of TV sets in a house: the big set on the left shows the home channel
-   (Mark's spin clip) until a channel on the wall is tuned in. Phones stack the two. */
-.page{height:100vh;height:100dvh;min-height:480px;display:grid;grid-template-columns:minmax(0,32fr) minmax(0,68fr)}
+.page{height:100vh;height:100dvh;min-height:480px;display:grid;grid-template-columns:clamp(300px,28vw,560px) minmax(0,1fr)}
 
-/* ---------- the big set ---------- */
-.hero{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(14px,2vw,32px);text-shadow:0 2px 14px #05070cf2,0 1px 2px #000;box-shadow:inset -3px 0 0 var(--a);transition:box-shadow .26s}
-.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-4;opacity:0;transition:opacity .24s cubic-bezier(.16,1,.3,1)}
+/* ---------- the monitor ---------- */
+.hero{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(16px,1.9vw,30px);border-right:1px solid var(--line);background:var(--card) url(img/deck/slate.webp) 50% 50%/cover}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-4;opacity:0;transition:opacity .22s cubic-bezier(.22,1,.36,1)}
 .bg.on{opacity:1}
 video.bg{object-position:50% 22%}
-img.bg.on{animation:drift 14s ease-in-out infinite alternate}
-.hero::before{content:"";position:absolute;inset:0;z-index:-3;background:linear-gradient(#05070cc7,#05070c30 24%,#05070c40 36%,#0b0710eb 64%,var(--night) 92%),radial-gradient(120% 60% at 50% 100%,color-mix(in srgb,var(--a) 26%,#0000),#0000 70%)}
-.hero::after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#0000002b 2px 3px)}
-.zap{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;background:linear-gradient(#fff,#fff) 50% 50%/100% 3px no-repeat,repeating-linear-gradient(#ffffff38 0 1px,#0000 1px 4px)}
-.zap.go{animation:zap .26s cubic-bezier(.22,1,.36,1)}
+img.bg.on{animation:settle .7s cubic-bezier(.22,1,.36,1) both}
+.hero::before{content:"";position:absolute;inset:0;z-index:-3;background:linear-gradient(#0a0b0ed9,#0a0b0e00 20%),linear-gradient(to top,var(--bg) 22%,#0a0b0ea6 55%,#0a0b0e00 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;z-index:-1;background:linear-gradient(90deg,#0000,var(--a),#0000);opacity:.55;transition:background .25s}
+.zap{position:absolute;inset:0;z-index:-2;pointer-events:none;opacity:0;background:var(--bg)}
+.zap.go{animation:shutter .24s cubic-bezier(.22,1,.36,1)}
+/* Gemini's gold viewfinder corners: the pane reads like a camera monitor */
+.vf{position:absolute;inset:12px;z-index:-1;pointer-events:none}
+.vf b{position:absolute;width:22px;height:22px;background:url(img/deck/corner.png) 0 0/contain no-repeat;opacity:.75}
+.vf b:nth-child(1){left:0;top:0}.vf b:nth-child(2){right:0;top:0;transform:scaleX(-1)}
+.vf b:nth-child(3){left:0;bottom:0;transform:scaleY(-1)}.vf b:nth-child(4){right:0;bottom:0;transform:scale(-1)}
 
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-#home{font-weight:800;font-size:18px;padding:6px 0;text-shadow:inherit;white-space:nowrap}
-.top a{font-weight:600;font-size:15px;padding:6px 0;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-.bug{font:600 13px/1 var(--mono);letter-spacing:.06em;padding:5px 8px;background:#070a10cc;color:var(--a);border:1px solid color-mix(in srgb,var(--a) 60%,#0000);white-space:nowrap;text-shadow:none;transition:color .26s,border-color .26s}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff4d4d;margin-right:7px;animation:live 1.6s ease-in-out infinite}
+#home{flex-shrink:0;font:600 17px/1 var(--head);letter-spacing:-.01em;padding:6px 0;white-space:nowrap}
+.top a{font:500 14px/1 var(--body);color:var(--soft);padding:6px 0;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px;white-space:nowrap}
+.top a:hover{color:var(--gold);text-decoration-color:var(--gold)}
+.bug{font:500 11px/1 var(--mono);letter-spacing:.06em;padding:5px 7px;background:#0a0b0ecc;color:var(--mute);border:1px solid var(--line);border-radius:3px;white-space:nowrap}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);margin-right:7px;vertical-align:1px;animation:live 2.4s ease-in-out infinite}
 
-h1{font-size:clamp(25px,min(2.9vw,5.6vh),50px);line-height:1.05;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
-h1.ch{font:700 clamp(30px,min(3.7vw,6.6vh),62px)/.98 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#ffe9b0;color:color-mix(in srgb,var(--a) 42%,#fff)}
-.hero p{font-size:clamp(15px,1.25vw,20px);margin:10px 0 16px;max-width:42ch}
-.stage.in h1,.stage.in p{animation:up .22s cubic-bezier(.22,1,.36,1) both}
-.stage.in p{animation-delay:.05s}
+h1{font:700 clamp(26px,min(3vw,5.8vh),48px)/1.12 var(--head);letter-spacing:-.025em;overflow:hidden;padding-bottom:.08em}
+.rot{display:inline-block;color:var(--gold);white-space:nowrap}
+.rot.flip{animation:rise .32s cubic-bezier(.22,1,.36,1)}
+h1.ch{font-size:clamp(28px,min(3.4vw,6.4vh),56px);color:var(--text);color:color-mix(in srgb,var(--a) 22%,var(--text))}
+.hero p{font:400 clamp(14px,1.1vw,17px)/1.45 var(--body);color:var(--soft);margin:8px 0 10px;max-width:44ch}
+.stage.in h1,.stage.in p,.stage.in .cta{animation:up .2s cubic-bezier(.22,1,.36,1) both}
+.stage.in p{animation-delay:.03s}.stage.in .cta{animation-delay:.06s}
+/* Gemini's graphite rule with the cyan node, above the buttons */
+.rule{display:block;height:12px;margin:0 0 10px;background:url(img/deck/divider.png) 50% 50%/100% 100% no-repeat;opacity:.9}
+
 .cta{display:grid;gap:8px}
-/* Buttons and the email slot are Gemini art (img/btn), cut in three so the round ends never stretch. */
-[hidden]{display:none!important}
-.btn,.sub input{min-height:48px;border:solid #0000;border-width:0 24px;border-image:url(img/btn/amber.webp) 0 72 fill/0 36px stretch;background:linear-gradient(var(--fill),var(--fill)) 50% 50%/calc(100% - 56px) calc(100% - 16px) no-repeat border-box;--fill:#fcd150}
-.btn{display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 0;font-weight:800;font-size:17px;line-height:1.1;color:var(--ink);text-shadow:0 1px 0 #fff7;transition:transform .11s cubic-bezier(.4,0,.2,1),filter .15s}
-.btn.b{border-image-source:url(img/btn/cream.webp);--fill:#fdeecd}
-.btn:hover{filter:brightness(1.1) drop-shadow(0 0 10px #ffc93c66)}.btn:active{transform:scale(.97) translateY(1px);filter:brightness(.9)}
-.btn:focus-visible,.sub input:focus-visible{outline-offset:2px;border-radius:26px}
-.sub{display:flex;flex-wrap:wrap;gap:6px}
-.sub input{flex:1 1 190px;width:0;border-image-source:url(img/btn/slot.webp);--fill:#121419;padding:6px 0;font:600 17px/1.2 Figtree,"Segoe UI",system-ui,sans-serif;color:#e4fbff;caret-color:var(--a)}
-.sub input::placeholder{color:#9cc3cf;opacity:1}
-.sub .btn{flex:1 0 auto;padding:6px 2px}
-.rot{display:inline-block;color:var(--sun);transform-origin:50% 100%;white-space:nowrap}
-.rot.flip{animation:flip .42s cubic-bezier(.22,1,.36,1)}
+.btn,.sub input{min-height:44px;border-radius:3px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;padding:8px 14px;font:600 15px/1.15 var(--head);letter-spacing:.005em;background:var(--gold);color:var(--bg);transition:transform .12s cubic-bezier(.22,1,.36,1),background .15s,border-color .15s,color .15s}
+.btn:hover{background:var(--gold2);transform:translateY(-1px)}.btn:active{transform:translateY(0);background:var(--brass)}
+.btn.b{background:#f4f5f70a;color:var(--text);border:1px solid var(--line2);font-weight:500}
+.btn.b:hover{border-color:var(--gold);color:var(--gold)}
+#surprise::before{content:"";width:16px;height:16px;flex:none;background:url(img/deck/sparkle.png) 0 0/contain no-repeat;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+#surprise:hover::before{transform:rotate(90deg) scale(1.15)}
+.sub{display:flex;flex-wrap:wrap;gap:8px}
+.sub input{flex:1 1 180px;width:0;padding:8px 12px;background:#12141ad9;border:1px solid var(--line);font:400 15px/1.2 var(--body);color:var(--text);caret-color:var(--cyan);transition:border-color .15s,box-shadow .15s}
+.sub input::placeholder{color:#788091;opacity:1}
+.sub input:focus{outline:0;border-color:var(--cyan);box-shadow:0 0 0 2px #4ce1f226}
+.sub .btn{flex:1 0 auto}
 
-/* The brands' own cursive wordmarks: white-on-clear pictures used as a mask, so they take any color. */
-.nm{display:block;filter:drop-shadow(0 2px 5px #000d)}
-.wm{display:block;width:100%;aspect-ratio:4/1;background:#ffe9b0;background:linear-gradient(color-mix(in srgb,var(--a) 38%,#fff3cf) 15%,color-mix(in srgb,var(--a) 88%,#fff3cf) 85%) 0 0/100% 100%;-webkit-mask:var(--wm) 0 100%/contain no-repeat;mask:var(--wm) 0 100%/contain no-repeat}
-.nm small{display:block;font:600 13px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-top:3px}
+/* The brands' own cursive wordmarks: white-on-clear pictures used as a mask, so they take each brand's color. */
+.nm{display:block}
+.wm{display:block;width:100%;aspect-ratio:4/1;background:var(--gold);background:linear-gradient(color-mix(in srgb,var(--a) 35%,#fff7e6) 15%,color-mix(in srgb,var(--a) 85%,#fff7e6) 85%) 0 0/100% 100%;-webkit-mask:var(--wm) 0 100%/contain no-repeat;mask:var(--wm) 0 100%/contain no-repeat;filter:drop-shadow(0 2px 6px #000c)}
+.nm small{display:block;font:600 12px/1.1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:3px}
 h1.ch .wm{width:min(94%,52vh)}
-h1.ch small{font-size:clamp(15px,1.4vw,22px);margin-top:8px}
+h1.ch small{font-size:clamp(13px,1.1vw,16px);margin-top:8px}
 
-/* ---------- the wall of sets ---------- */
-.tiles{position:relative;overflow:hidden;counter-reset:ch;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:clamp(5px,.75vw,14px);padding:clamp(5px,.75vw,14px);background:linear-gradient(90deg,#2a1b13,#553b2b 1.2%,#3a281d 50%,#553b2b 98.8%,#2a1b13)}
-.tiles::after{content:"";position:absolute;left:0;right:0;top:0;height:24%;pointer-events:none;background:linear-gradient(#0000,#ffffff0f,#0000);animation:roll 7s linear infinite}
-.t{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(6px,.8vw,14px);counter-increment:ch;background:#0b0d12;box-shadow:0 0 0 1px #5c4332,0 2px 8px #0009;text-shadow:0 1px 3px #000,0 2px 10px #000;animation:boot .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*45ms + 120ms)}
-.t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .25s}
-.t::after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(#0000 0 2px,#00000026 2px 3px),linear-gradient(#0000 40%,#06080dc4 76%,#06080deb);box-shadow:inset 0 3px 9px #000b,inset 0 0 2px #000}
-.t::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-left:3px solid var(--a);box-shadow:inset 0 0 0 2px var(--a),inset 0 0 0 3px #ffffff38,inset 0 0 30px color-mix(in srgb,var(--a) 60%,#0000);opacity:0;transition:opacity .18s cubic-bezier(.2,.8,.2,1)}
-.t.on::before{opacity:1}
-.t.on img{animation:kb 6s ease-in-out infinite alternate;filter:brightness(1.15)}
-.tiles.tuned .t:not(.on) img{filter:brightness(.68) saturate(.85)}
-.t.ping img{animation:ping .9s ease-out}
-.no,.kind{position:absolute;top:clamp(4px,.5vw,8px);font:600 13px/1 var(--mono);letter-spacing:.05em;font-style:normal;padding:3px 5px;background:#070a10cc;color:var(--a);text-shadow:none;transition:background .2s,color .2s}
-.no{left:clamp(4px,.5vw,8px)}.no::before{content:"CH " counter(ch,decimal-leading-zero)}
-.kind{right:clamp(4px,.5vw,8px);border:1px solid color-mix(in srgb,var(--a) 70%,#0000);padding:2px 5px}
-.t.on .no,.t.ping .no{background:var(--a);color:#070a10}
-.t .nm{font:700 clamp(15px,1.5vw,25px)/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#ffe9b0;color:color-mix(in srgb,var(--a) 40%,#fff)}
-.t .nm:not(:has(.wm)){border-left:3px solid var(--a);padding-left:7px}
+/* ---------- the deck of slides ---------- */
+.tiles{position:relative;overflow:hidden;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:clamp(5px,.6vw,10px);padding:clamp(6px,.9vw,14px);background:var(--bg)}
+.t{--k:var(--cyan);position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(8px,.85vw,14px);border-radius:4px;background:var(--card) url(img/deck/slate.webp) 50% 50%/cover;box-shadow:0 0 0 1px var(--line);transition:box-shadow .18s cubic-bezier(.22,1,.36,1);animation:shutterin .28s ease-out both;animation-delay:calc(var(--i,0)*18ms + 60ms)}
+.t[data-kind=WEB]{--k:var(--gold)}.t[data-kind=GUIDE]{--k:#e8c5e5}.t[data-kind=GAME]{--k:#ff6b4a}
+.t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.78;filter:saturate(.85);transition:opacity .22s,filter .22s,transform .5s cubic-bezier(.22,1,.36,1)}
+.t::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,#0a0b0ef5 0%,#0a0b0ec7 28%,#0a0b0e40 52%,#0a0b0e00 72%)}
+/* Gemini's cyan reticle ticks: two corners tick in when you point at a slide */
+.t::before{content:"";position:absolute;inset:6px;z-index:2;pointer-events:none;opacity:0;transform:scale(1.06);transition:opacity .16s,transform .22s cubic-bezier(.22,1,.36,1);
+ background:linear-gradient(var(--c),var(--c)) 100% 0/10px 1px no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/1px 10px no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/10px 1px no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/1px 10px no-repeat;--c:var(--cyan)}
+.t:hover,.t:focus-visible{box-shadow:0 0 0 1px var(--cyan),0 8px 24px #0009}
+.t:hover img,.t:focus-visible img,.t.on img{opacity:1;filter:saturate(1.08);transform:scale(1.03)}
+.t:hover::before,.t:focus-visible::before{opacity:1;transform:none}
+.t.on{z-index:2;box-shadow:0 0 0 1px var(--gold),0 0 22px #f0c25a57}
+.t.on::before{--c:var(--gold);opacity:1;transform:none}
+.tiles.tuned .t:not(.on):not(:hover) img{opacity:.62;filter:brightness(.68) saturate(.75)}
+.t.ping img{animation:ping 1s ease-out}
+.no,.kind{position:absolute;top:clamp(6px,.6vw,10px);font:500 12px/1 var(--mono);letter-spacing:.06em;font-style:normal;padding:4px 6px;border-radius:2px;background:#0a0b0eae;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:1px solid #ffffff14;color:var(--soft);transition:background .18s,color .18s}
+.no{left:clamp(6px,.6vw,10px)}
+.no::before{content:"CH " attr(data-n)}
+.kind{right:clamp(6px,.6vw,10px);color:var(--k)}
+.kind::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--k);margin-right:5px;vertical-align:1px}
+.t.on .no{background:var(--gold);border-color:var(--gold);color:var(--bg);font-weight:600}
+.t .nm{font:700 clamp(15px,1.35vw,23px)/1.05 var(--head);letter-spacing:-.015em;color:var(--text)}
 .t.on .wm{animation:sheen .9s ease-out}
-.t>span{font-size:clamp(13px,.95vw,16px);line-height:1.22;margin-top:4px;color:#ece7dd}
-/* Two projects share one room: each gets half the height. */
-.duo{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:clamp(4px,.5vw,8px)}.duo .t>span,.duo .kind{display:none}.duo .t+.t{box-shadow:0 0 0 1px #5c4332,0 -2px 0 #2b1d14,0 2px 8px #0009}.duo .t::after{background:repeating-linear-gradient(#0000 0 2px,#00000026 2px 3px),linear-gradient(#0000 20%,#06080dc4 66%,#06080deb)}
+.t>span{font:400 clamp(13px,.9vw,15px)/1.3 var(--body);margin-top:5px;color:var(--mute)}
+/* Two projects share one slide: each gets half the height. */
+.duo{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:clamp(5px,.6vw,10px)}
+.duo .t>span,.duo .kind{display:none}.duo .t::after{background:linear-gradient(to top,var(--bg) 8%,#0a0b0e00 80%)}
 @media(max-height:640px),(max-width:1150px){.t>span,.kind{display:none}}
-@media(orientation:landscape) and (max-width:1249px),(orientation:portrait) and (max-width:379px){.bug{display:none}}
+@media(orientation:landscape) and (max-width:1339px),(orientation:portrait) and (max-width:379px){.bug{display:none}}
 
-@keyframes boot{0%{opacity:0;transform:scale(.6,.02);filter:brightness(5)}55%{opacity:1;transform:scale(1,1.03);filter:brightness(1.7)}100%{opacity:1;transform:none;filter:none}}
-@keyframes zap{0%{opacity:.95;transform:scaleY(.02)}35%{opacity:.55;transform:scaleY(1)}100%{opacity:0;transform:scaleY(1)}}
-@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@keyframes drift{from{transform:scale(1.03)}to{transform:scale(1.12) translateY(-1.5%)}}
-@keyframes kb{from{transform:scale(1.05)}to{transform:scale(1.14) translate(-1.5%,-1.5%)}}
-@keyframes ping{0%{filter:brightness(1)}30%{filter:brightness(1.5)}100%{filter:brightness(1)}}
-@keyframes sheen{0%{background-size:100% 100%;filter:brightness(2.2)}100%{background-size:100% 100%;filter:brightness(1)}}
-@keyframes roll{from{transform:translateY(-110%)}to{transform:translateY(430%)}}
-@keyframes flip{from{opacity:0;transform:translateY(.35em) rotateX(-70deg)}to{opacity:1;transform:none}}
-@keyframes live{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes shutterin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes shutter{0%{opacity:.55}100%{opacity:0}}
+@keyframes settle{from{transform:scale(1.04)}to{transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes rise{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}
+@keyframes ping{0%{opacity:.78}35%{opacity:1;filter:saturate(1.1)}100%{opacity:.78}}
+@keyframes sheen{0%{filter:brightness(2) drop-shadow(0 2px 6px #000c)}100%{filter:brightness(1) drop-shadow(0 2px 6px #000c)}}
+@keyframes live{0%,100%{opacity:1}50%{opacity:.35}}
 
 @media(orientation:portrait){
- .page{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,38fr) minmax(0,62fr)}
- .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px}
- .hero{padding:8px 14px 10px;box-shadow:inset 0 -3px 0 var(--a)}
- .hero::before{background:linear-gradient(#05070cb0,#05070c1f 24%,#05070c40 42%,#0b0710e0 70%,var(--night))}
+ .page{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,36fr) minmax(0,64fr)}
+ .hero{padding:10px 14px 12px;border-right:0;border-bottom:1px solid var(--line)}
+ .vf{inset:8px}.vf b{width:16px;height:16px}
  video.bg{object-position:50% 12%}
- #home{font-size:16px}.bug{padding:4px 6px}
- h1{font-size:clamp(20px,min(6.4vw,3.4vh),46px)}h1.ch{font-size:clamp(26px,min(8vw,4.4vh),54px)}h1.ch .wm{width:min(62%,30vh)}h1.ch small{font-size:14px;margin-top:4px}
- .hero p{font-size:clamp(15px,2.2vw,20px);line-height:1.3;margin:5px 0 8px;max-width:none}
- .cta{grid-template-columns:1fr 1fr;gap:6px}.sub,#surprise{grid-column:1/-1}.btn,.sub input{min-height:44px;border-width:0 22px;border-image-width:0 33px}.btn{font-size:clamp(15px,2.2vw,19px)}
- h1 br{display:none}.sub input{flex-basis:140px}
- .t{padding:5px 6px}.t .nm{font-size:clamp(14px,3.9vw,24px)}.t>span,.kind{display:none}.duo{gap:4px}.duo .t{padding:3px 6px}
- .no{top:3px;left:3px;padding:2px 4px}.duo .no{display:none}
+ #home{font-size:16px}.bug{padding:5px 6px}
+ .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:8px}
+ h1{font-size:clamp(22px,min(7vw,3.6vh),44px)}h1.ch{font-size:clamp(24px,min(7.6vw,4.2vh),50px)}h1.ch .wm{width:min(62%,30vh)}h1.ch small{font-size:13px;margin-top:4px}
+ .hero p{font-size:clamp(14px,2.2vw,18px);line-height:1.35;margin:4px 0 8px;max-width:none}
+ .rule{display:none}
+ .cta{grid-template-columns:1fr 1fr;gap:6px}.sub,#surprise{grid-column:1/-1}.sub{gap:6px}.btn,.sub input{min-height:40px}.btn{font-size:clamp(14px,2.1vw,17px)}
+ #surprise{min-height:36px}
+ .sub input{flex-basis:140px}
+ .t{padding:6px 7px}.t .nm{font-size:clamp(13px,3.7vw,22px);line-height:1.06}.t>span,.kind{display:none}.duo{gap:4px}.duo .t{padding:4px 7px}
+ .no{top:4px;left:4px;padding:3px 4px}.duo .no{display:none}
 }
 @media(orientation:portrait) and (max-height:640px){.hero p{display:none}.cta{margin-top:8px}}
 @media(max-height:520px) and (orientation:landscape){
- .page{min-height:300px;grid-template-columns:minmax(0,34fr) minmax(0,66fr)}.hero{padding:8px 12px}.hero p{display:none}h1{font-size:19px}h1.ch{font-size:24px}h1.ch .wm{width:70%}.cta{margin-top:8px;grid-template-columns:1fr 1fr;gap:6px}.sub,#surprise{grid-column:1/-1}.btn,.sub input{min-height:44px;border-width:0 22px;border-image-width:0 33px}.btn{font-size:15px}h1 br{display:none}
- .t{padding:4px 5px}.t .nm{font-size:14px}.bug{display:none}
+ .page{min-height:300px;grid-template-columns:minmax(0,34fr) minmax(0,66fr)}.hero{padding:8px 12px}.hero p,.rule{display:none}h1{font-size:19px}h1.ch{font-size:24px}h1.ch .wm{width:70%}
+ .cta{margin-top:8px;grid-template-columns:1fr 1fr;gap:6px}.sub,#surprise{grid-column:1/-1}.btn,.sub input{min-height:40px}.btn{font-size:14px}
+ .t{padding:5px 6px}.t .nm{font-size:14px}.bug{display:none}.vf{inset:6px}.vf b{width:14px;height:14px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
@@ -134,11 +157,12 @@ h1.ch small{font-size:clamp(15px,1.4vw,22px);margin-top:8px}
 <header class="hero" id="hero">
   <video class="bg on" id="vid" src="vid/mark-spin-tilt20.mp4" poster="vid/mark-spin-tilt20.webp" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
   <img class="bg" id="artA" alt=""><img class="bg" id="artB" alt="">
-  <i class="zap" id="zap"></i>
+  <i class="zap" id="zap"></i><i class="vf" aria-hidden="true"><b></b><b></b><b></b><b></b></i>
   <div class="top"><button id="home" type="button" title="Back to the home channel">Mark Lenington</button><span class="bug" id="bug"><i class="dot"></i>CH 00 · LIVE</span><a href="../about.html">About me</a></div>
   <div class="stage" id="stage">
     <h1 id="heroTitle"><span class="sr">Films, documentaries, sketches, tall tales, study wheels, study guides, multi-modal training, food and beverage training, poker, games, and tools.</span><span class="rot" id="rot" aria-hidden="true">Films.</span></h1>
     <p id="heroText">Get the next one first. One free newsletter, straight to your inbox.</p>
+    <i class="rule" aria-hidden="true"></i>
     <div class="cta">
       <form class="sub" id="sub" action="https://marklenington.substack.com/subscribe" method="get">
         <label class="sr" for="em">Your email address</label>
@@ -166,7 +190,7 @@ h1.ch small{font-size:clamp(15px,1.4vw,22px);margin-top:8px}
   <a class="t" style="--a:#2ee6ff" data-kind="YT" href="https://www.youtube.com/@marklenington"><picture><source media="(orientation:portrait)" srcset="img/house/p-mark.webp"><img src="img/house/d-mark.webp" alt=""></picture><i class="no"></i><i class="kind">YT</i><b class="nm">Mark Lenington</b><span>Commentary, from dial-up to AI</span></a>
   <a class="t" style="--a:#f05568" data-kind="YT" href="https://www.youtube.com/@The-Mark-Show"><picture><source media="(orientation:portrait)" srcset="img/house/p-markshow.webp"><img src="img/house/d-markshow.webp" alt=""></picture><i class="no"></i><i class="kind">YT</i><b class="nm">The Mark Show</b><span>Talk show, sketch comedy, and longer pieces</span></a>
   <div class="duo"><a class="t" style="--a:#e0607f" data-kind="YT" href="https://www.youtube.com/@LearnSomm"><picture><source media="(orientation:portrait)" srcset="img/house/p-somm-video.webp"><img src="img/house/d-somm-video.webp" alt=""></picture><i class="no"></i><i class="kind">YT</i><b class="nm"><span class="wm" style="--wm:url(img/brand/learnsomm.webp)"></span><span class="sr">LearnSomm</span><small>on YouTube</small></b><span>Tasting lessons and walk-throughs</span></a>
-  <a class="t" style="--a:#e8c36a" data-kind="WEB" data-go="Get the free guide" href="https://learnsomm.com/guides.html"><img src="img/guides.webp" alt=""><i class="no"></i><i class="kind">WEB</i><b class="nm">Study Guides</b><span>A free sommelier guide to start, then the 90-day plan and workbook</span></a></div>
+  <a class="t" style="--a:#e8c36a" data-kind="GUIDE" data-go="Get the free guide" href="https://learnsomm.com/guides.html"><img src="img/guides.webp" alt=""><i class="no"></i><i class="kind">GUIDE</i><b class="nm">Study Guides</b><span>A free sommelier guide to start, then the 90-day plan and workbook</span></a></div>
   <a class="t" style="--a:#f2c94c" data-kind="YT" href="https://www.youtube.com/@Suggestorium"><picture><source media="(orientation:portrait)" srcset="img/house/p-suggestorium.webp"><img src="img/house/d-suggestorium.webp" alt=""></picture><i class="no"></i><i class="kind">YT</i><b class="nm">Suggestorium</b><span>One idea, built into a short film</span></a>
   <a class="t" style="--a:#2ecc71" data-kind="YT" href="https://www.youtube.com/@bucklox"><picture><source media="(orientation:portrait)" srcset="img/house/p-bucklox.webp"><img src="img/house/d-bucklox.webp" alt=""></picture><i class="no"></i><i class="kind">YT</i><b class="nm">bucklox</b><span>The legend and my real poker games</span></a>
   <a class="t" style="--a:#ff7a2f" data-kind="GAME" data-go="Tell me when it's out" href="https://marklenington.substack.com/subscribe"><picture><source media="(orientation:portrait)" srcset="img/house/p-unirush.webp"><img src="img/house/d-unirush.webp" alt=""></picture><i class="no"></i><i class="kind">GAME</i><b class="nm">UniRush</b><span>Unicycle racing. Get told when it's out.</span></a>
@@ -207,9 +231,9 @@ for(const a of document.querySelectorAll('a[href^="https://"]')){
 // (so does the yellow button). Keyboard: focus tunes, Enter opens, arrow keys move around the wall.
 const hero=$('hero'), wall=$('wall'), vid=$('vid'), arts=[$('artA'),$('artB')], zap=$('zap'), stage=$('stage'), h1=$('heroTitle'), txt=$('heroText'), btn=$('heroBtn'), bug=$('bug');
 const tiles=[...wall.querySelectorAll('.t')], form=$('sub'), lucky=$('surprise'), news=$('news');
-const KIND={WEB:'WEBSITE',YT:'YOUTUBE',GAME:'GAME'};
+const KIND={WEB:'WEBSITE',YT:'YOUTUBE',GUIDE:'STUDY GUIDE',GAME:'GAME'};
 const home={html:h1.innerHTML,news:!L||L.url===sub,text:txt.textContent,btn:btn.textContent,url:btn.href,art:L?`img/${L.img}.webp`:'',pos:L&&L.img==='adhd'?'86% 0':''};
-tiles.forEach((t,i)=>{ t.style.setProperty('--i',i); t.dataset.n=String(i+1).padStart(2,'0'); });
+tiles.forEach((t,i)=>{ t.style.setProperty('--i',i); t.dataset.n=String(i+1).padStart(2,'0'); t.querySelector('.no').dataset.n=t.dataset.n; });
 if(still){ vid.removeAttribute('autoplay'); vid.pause(); }
 let cur, lock=null, timer=0, ptr='mouse', k=0;
 const again=(el,c)=>{ el.classList.remove(c); void el.offsetWidth; el.classList.add(c); };
@@ -255,9 +279,9 @@ const made=['Films.','Documentaries.','Sketches.','Tall Tales.','Study Wheels.',
 // Every word stays on one line: a long one gets a smaller font, a short one keeps the full size.
 const fit=()=>{ const r=$('rot'); if(!r) return; r.style.fontSize=''; const w=h1.clientWidth, n=r.offsetWidth; if(n>w) r.style.fontSize=Math.floor(w/n*98)+'%'; };
 addEventListener('resize',fit); document.fonts&&document.fonts.ready.then(fit); fit();
-if(!still) setInterval(()=>{ const r=$('rot'); if(!r||document.hidden) return; r.textContent=made[mi=(mi+1)%made.length]; fit(); again(r,'flip'); },2200);
+if(!still) setInterval(()=>{ const r=$('rot'); if(!r||document.hidden) return; r.textContent=made[mi=(mi+1)%made.length]; fit(); again(r,'flip'); },2800);
 // A little life on the wall while nobody is pointing at it: one set at a time brightens for a moment.
-if(!still) setInterval(()=>{ if(cur||document.hidden) return; const t=tiles[Math.random()*tiles.length|0]; t.classList.add('ping'); setTimeout(()=>t.classList.remove('ping'),900); },2400);
+if(!still) setInterval(()=>{ if(cur||document.hidden) return; const t=tiles[Math.random()*tiles.length|0]; t.classList.add('ping'); setTimeout(()=>t.classList.remove('ping'),1000); },2400);
 }
 </script>
 </body>
