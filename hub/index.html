@@ -62,7 +62,7 @@ h1.ch{font:700 clamp(30px,min(3.7vw,6.6vh),62px)/.98 "Barlow Condensed","Arial N
 .sub input{flex:1 1 190px;width:0;border-image-source:url(img/btn/slot.webp);--fill:#121419;padding:6px 0;font:600 17px/1.2 Figtree,"Segoe UI",system-ui,sans-serif;color:#e4fbff;caret-color:var(--a)}
 .sub input::placeholder{color:#9cc3cf;opacity:1}
 .sub .btn{flex:1 0 auto;padding:6px 2px}
-.rot{display:inline-block;color:var(--sun);transform-origin:50% 100%}
+.rot{display:inline-block;color:var(--sun);transform-origin:50% 100%;white-space:nowrap}
 .rot.flip{animation:flip .42s cubic-bezier(.22,1,.36,1)}
 
 /* The brands' own cursive wordmarks: white-on-clear pictures used as a mask, so they take any color. */
@@ -132,12 +132,12 @@ h1.ch small{font-size:clamp(15px,1.4vw,22px);margin-top:8px}
 <body>
 <div class="page">
 <header class="hero" id="hero">
-  <video class="bg on" id="vid" src="vid/mark-spin.mp4" poster="vid/mark-spin.webp" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+  <video class="bg on" id="vid" src="vid/mark-spin-tilt20.mp4" poster="vid/mark-spin-tilt20.webp" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
   <img class="bg" id="artA" alt=""><img class="bg" id="artB" alt="">
   <i class="zap" id="zap"></i>
   <div class="top"><button id="home" type="button" title="Back to the home channel">Mark Lenington</button><span class="bug" id="bug"><i class="dot"></i>CH 00 · LIVE</span><a href="../about.html">About me</a></div>
   <div class="stage" id="stage">
-    <h1 id="heroTitle"><span class="sr">I make films, study wheels, games, and shows.</span><span aria-hidden="true">I make<br> <span class="rot" id="rot">films.</span></span></h1>
+    <h1 id="heroTitle"><span class="sr">Films, documentaries, sketches, tall tales, study wheels, multi-modal training, food and beverage training, poker, games, and tools.</span><span class="rot" id="rot" aria-hidden="true">Films.</span></h1>
     <p id="heroText">Get the next one first. One free newsletter, straight to your inbox.</p>
     <div class="cta">
       <form class="sub" id="sub" action="https://marklenington.substack.com/subscribe" method="get">
@@ -192,7 +192,7 @@ const L=Object.hasOwn(leads,from)?leads[from]:null, $=id=>document.getElementByI
 // A site lead keeps its own two buttons; everyone else gets the newsletter box and Surprise me.
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 $('utmc').value=from;
-if(!L&&still) $('heroTitle').textContent='I make films, tools, and games.';
+if(!L&&still) $('heroTitle').textContent='Films, tools, and games.';
 if(L){ $('heroTitle').textContent=L.title; $('heroText').textContent=L.text; $('heroBtn').textContent=L.btn; $('heroBtn').href=L.url; }
 for(const a of document.querySelectorAll('a[href^="https://"]')){
   const u=new URL(a.href);
@@ -249,9 +249,12 @@ lucky.addEventListener('click',()=>{ const o=tiles.filter(t=>t!==cur); lock=o[Ma
 // An empty box still opens the sign-up page, just without an empty email in the address.
 form.addEventListener('submit',()=>{ const e=$('em'); e.disabled=!e.value.trim(); setTimeout(()=>{ e.disabled=false; },0); });
 show(null);
-// Station ident: the last word of "I make ..." keeps changing while the home channel is on.
-const made=['films.','study wheels.','games.','documentaries.','tall tales.','sketch comedy.','tools.']; let mi=0;
-if(!still) setInterval(()=>{ const r=$('rot'); if(!r||document.hidden) return; r.textContent=made[mi=(mi+1)%made.length]; again(r,'flip'); },2200);
+// Station ident: one word at a time (Mark: no "I make" in front) while the home channel is on.
+const made=['Films.','Documentaries.','Sketches.','Tall Tales.','Study Wheels.','Multi-Modal Training.','Food & Beverage Training.','Poker.','Games.','Tools.']; let mi=0;
+// Every word stays on one line: a long one gets a smaller font, a short one keeps the full size.
+const fit=()=>{ const r=$('rot'); if(!r) return; r.style.fontSize=''; const w=h1.clientWidth, n=r.offsetWidth; if(n>w) r.style.fontSize=Math.floor(w/n*98)+'%'; };
+addEventListener('resize',fit); document.fonts&&document.fonts.ready.then(fit); fit();
+if(!still) setInterval(()=>{ const r=$('rot'); if(!r||document.hidden) return; r.textContent=made[mi=(mi+1)%made.length]; fit(); again(r,'flip'); },2200);
 // A little life on the wall while nobody is pointing at it: one set at a time brightens for a moment.
 if(!still) setInterval(()=>{ if(cur||document.hidden) return; const t=tiles[Math.random()*tiles.length|0]; t.classList.add('ping'); setTimeout(()=>t.classList.remove('ping'),900); },2400);
 }
