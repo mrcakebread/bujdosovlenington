@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mark Lenington: start here</title>
-<meta name="description" content="Free study wheels, films, games, and a newsletter from Mark Lenington. Everything in one place.">
+<meta name="description" content="Free study wheels, films, games, and tools from Mark Lenington. Everything in one place.">
 <link rel="canonical" href="https://marklenington.com/hub/">
 <meta property="og:title" content="Mark Lenington: start here">
-<meta property="og:description" content="Free study wheels, films, games, and a newsletter. Everything in one place.">
+<meta property="og:description" content="Free study wheels, films, games, and tools. Everything in one place.">
 <meta property="og:url" content="https://marklenington.com/hub/">
 <meta property="og:image" content="https://marklenington.com/hub/img/share.jpg?v=2">
 <meta property="og:type" content="website">
@@ -161,18 +161,18 @@ h1.ch small{font-size:clamp(13px,1.1vw,16px);margin-top:8px}
   <div class="top"><button id="home" type="button" title="Back to the home channel">Mark Lenington</button><span class="bug" id="bug"><i class="dot"></i>CH 00 · LIVE</span><a href="../about.html">About me</a></div>
   <div class="stage" id="stage">
     <h1 id="heroTitle"><span class="sr">Films, documentaries, sketches, tall tales, study wheels, study guides, multi-modal training, food and beverage training, poker, games, and tools.</span><span class="rot" id="rot" aria-hidden="true">Films.</span></h1>
-    <p id="heroText">Get the next one first. One free newsletter, straight to your inbox.</p>
+    <p id="heroText">Leave your email and I'll let you know when something new is out.</p>
     <i class="rule" aria-hidden="true"></i>
     <div class="cta">
       <form class="sub" id="sub" action="https://marklenington.substack.com/subscribe" method="get">
         <label class="sr" for="em">Your email address</label>
         <input id="em" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Your email">
         <input type="hidden" name="utm_source" value="hub"><input type="hidden" name="utm_medium" value="link"><input type="hidden" name="utm_campaign" id="utmc" value="direct">
-        <button class="btn" type="submit">Subscribe free</button>
+        <button class="btn" type="submit">Keep me posted</button>
       </form>
       <button class="btn b" id="surprise" type="button" hidden>Surprise me</button>
-      <a class="btn" id="heroBtn" href="https://marklenington.substack.com/subscribe" hidden>Get my free newsletter</a>
-      <a class="btn b" id="news" href="https://marklenington.substack.com/subscribe" hidden>Get my free newsletter</a>
+      <a class="btn" id="heroBtn" href="https://marklenington.substack.com/subscribe" hidden>Keep me posted</a>
+      <a class="btn b" id="news" href="https://marklenington.substack.com/subscribe" hidden>Leave your email</a>
     </div>
   </div>
 </header>
@@ -201,8 +201,8 @@ h1.ch small{font-size:clamp(13px,1.1vw,16px);margin-top:8px}
 {
 // Give each channel its own link: marklenington.com/hub/?from=kodaimoso
 // The lead offer changes to suit that audience, and outgoing links carry the channel name.
-const sub='https://marklenington.substack.com/subscribe', next='The films, tools, and games I make, and how I make them. One free newsletter, straight to your inbox.';
-const fan=(name,img)=>({img,title:`Thanks for watching ${name}`,text:next,btn:'Subscribe free',url:sub});
+const sub='https://marklenington.substack.com/subscribe', next='The films, tools, and games I make, and how I make them. Leave your email and I\'ll tell you when the next one is out.';
+const fan=(name,img)=>({img,title:`Thanks for watching ${name}`,text:next,btn:'Keep me posted',url:sub});
 const leads={
   studyspinners:{img:'making',title:'Make hard subjects easier to study',text:'Pick a wheel, spin it, and learn one thing at a time.',btn:'Open StudySpinners',url:'https://studyspinners.com/'},
   learnmocktails:{img:'mocktails',title:'Great drinks, no alcohol needed',text:'Spin a wheel of mocktails, zero-proof spirits, coffee, and tea.',btn:'Open LearnMocktails',url:'https://learnmocktails.com/'},
@@ -210,11 +210,11 @@ const leads={
   kodaimoso:fan('Kodaimoso','kodaimoso'), talltales:fan('Extra Tall Tales','talltales'), adhd:fan('Going in on ADHD','adhd'),
   fads:fan('Fads in History','fads'), legends:fan('Local Legends and Landmarks','legends'),
   markshow:fan('The Mark Show','house/d-markshow'), exploiters:fan('Exploiters and Manipulators','exploiters'), suggestorium:fan('Suggestorium','house/d-suggestorium'),
-  unirush:{img:'unirush',title:'UniRush is coming to phones',text:'Subscribe and hear first when it lands on the App Store and Google Play.',btn:"Tell me when it's out",url:sub}
+  unirush:{img:'unirush',title:'UniRush is coming to phones',text:'Leave your email and hear first when it lands on the App Store and Google Play.',btn:"Tell me when it's out",url:sub}
 };
 const raw=(new URLSearchParams(location.search).get('from')||'').toLowerCase(), from=/^[a-z0-9-]{1,30}$/.test(raw)?raw:'direct';
 const L=Object.hasOwn(leads,from)?leads[from]:null, $=id=>document.getElementById(id);
-// A site lead keeps its own two buttons; everyone else gets the newsletter box and Surprise me.
+// A site lead keeps its own two buttons; everyone else gets the email box and Surprise me (Mark: ask for emails, never "subscribe" or "newsletter").
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 $('utmc').value=from;
 if(!L&&still) $('heroTitle').textContent='Films, tools, and games.';
@@ -271,7 +271,7 @@ wall.addEventListener('keydown',e=>{
   if(best){ e.preventDefault(); best.focus(); }
 });
 lucky.addEventListener('click',()=>{ const o=tiles.filter(t=>t!==cur); lock=o[Math.random()*o.length|0]; clearTimeout(timer); show(lock); });
-// An empty box still opens the sign-up page, just without an empty email in the address.
+// An empty box still opens the email page, just without an empty email in the address.
 form.addEventListener('submit',()=>{ const e=$('em'); e.disabled=!e.value.trim(); setTimeout(()=>{ e.disabled=false; },0); });
 show(null);
 // Station ident: one word at a time (Mark: no "I make" in front) while the home channel is on.
